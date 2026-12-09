@@ -1,0 +1,5055 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cyber">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexora AI — Multi-Model Text Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       NEXORA AI — THREE-THEME DESIGN SYSTEM
+       Themes: cyber (default, robotic HUD), dark (obsidian studio), light (daylight)
+       ========================================================================== */
+    :root {
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --sidebar-w: 292px;
+      --topbar-h: 62px;
+      --transition-fast: 160ms cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-med: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ---------- THEME 1: CYBER (Robotic / HUD Default — NOT white-coded) ---------- */
+    html[data-theme="cyber"] {
+      --bg-app: #04070d;
+      --bg-sidebar: #070c16;
+      --bg-surface: #0a111f;
+      --bg-elevated: #0e182b;
+      --bg-input: #070d18;
+      --bg-code: #03060b;
+      --bg-hover: rgba(0, 240, 255, 0.08);
+      --border-subtle: rgba(0, 240, 255, 0.16);
+      --border-strong: rgba(0, 240, 255, 0.42);
+      --text-primary: #e6f7ff;
+      --text-secondary: #8fb4cc;
+      --text-muted: #52738c;
+      --accent: #00f0ff;
+      --accent-2: #00ff9d;
+      --accent-contrast: #021018;
+      --accent-glow: 0 0 18px rgba(0, 240, 255, 0.25);
+      --danger: #ff3b6b;
+      --warning: #ffb800;
+      --success: #00ff9d;
+      --font-display: 'Orbitron', 'Rajdhani', system-ui, sans-serif;
+      --font-body: 'Rajdhani', 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, monospace;
+      --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(0, 240, 255, 0.1);
+      --grid-bg: linear-gradient(rgba(0, 240, 255, 0.035) 1px, transparent 1px),
+                 linear-gradient(90deg, rgba(0, 240, 255, 0.035) 1px, transparent 1px);
+      --grid-size: 28px 28px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+    }
+
+    /* ---------- THEME 2: DARK (Sleek AI Fiesta Obsidian Studio) ---------- */
+    html[data-theme="dark"] {
+      --bg-app: #090b10;
+      --bg-sidebar: #0f121a;
+      --bg-surface: #141824;
+      --bg-elevated: #1b2131;
+      --bg-input: #111520;
+      --bg-code: #0b0e16;
+      --bg-hover: rgba(124, 108, 255, 0.1);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(124, 108, 255, 0.45);
+      --text-primary: #f3f5f9;
+      --text-secondary: #a2acc2;
+      --text-muted: #68738c;
+      --accent: #7c6cff;
+      --accent-2: #10b981;
+      --accent-contrast: #ffffff;
+      --accent-glow: 0 8px 24px rgba(124, 108, 255, 0.25);
+      --danger: #f43f5e;
+      --warning: #f59e0b;
+      --success: #10b981;
+      --font-display: 'Inter', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, monospace;
+      --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+      --grid-bg: radial-gradient(circle at 18% 0%, rgba(124, 108, 255, 0.08), transparent 45%),
+                 radial-gradient(circle at 82% 10%, rgba(16, 185, 129, 0.06), transparent 40%);
+      --grid-size: 100% 100%;
+    }
+
+    /* ---------- THEME 3: LIGHT (Refined Architectural Daylight) ---------- */
+    html[data-theme="light"] {
+      --bg-app: #eef2f7;
+      --bg-sidebar: #f8fafd;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f3f6fb;
+      --bg-input: #ffffff;
+      --bg-code: #f1f5f9;
+      --bg-hover: rgba(79, 70, 229, 0.07);
+      --border-subtle: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(79, 70, 229, 0.45);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #7e8da1;
+      --accent: #4f46e5;
+      --accent-2: #0d9488;
+      --accent-contrast: #ffffff;
+      --accent-glow: 0 6px 20px rgba(79, 70, 229, 0.18);
+      --danger: #e11d48;
+      --warning: #d97706;
+      --success: #059669;
+      --font-display: 'Inter', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, monospace;
+      --card-shadow: 0 6px 22px rgba(15, 23, 42, 0.06);
+      --grid-bg: radial-gradient(circle at 20% 0%, rgba(79, 70, 229, 0.05), transparent 45%);
+      --grid-size: 100% 100%;
+    }
+
+    /* ==========================================================================
+       RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg-app);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    html[data-theme="cyber"] body {
+      font-size: 15.5px;
+      letter-spacing: 0.01em;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-subtle);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--border-strong); }
+
+    /* ==========================================================================
+       APP SHELL
+       ========================================================================== */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      width: 100vw;
+      background-color: var(--bg-app);
+      background-image: var(--grid-bg);
+      background-size: var(--grid-size);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle cyber scanline overlay in cyber theme only */
+    html[data-theme="cyber"] .app-shell::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 3px,
+        rgba(0, 240, 255, 0.014) 3px,
+        rgba(0, 240, 255, 0.014) 4px
+      );
+      z-index: 1;
+    }
+
+    /* ---------- TOPBAR ---------- */
+    .topbar {
+      height: var(--topbar-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 18px;
+      background: var(--bg-sidebar);
+      border-bottom: 1px solid var(--border-subtle);
+      position: relative;
+      z-index: 20;
+      flex-shrink: 0;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+      flex-shrink: 0;
+    }
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--accent);
+      background: var(--bg-hover);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-contrast);
+      box-shadow: var(--accent-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--bg-hover);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .topbar-center {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mode-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 4px 10px;
+    }
+
+    .mode-select-wrap label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+    }
+
+    .mode-select {
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+    .mode-select option {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    .layout-toggle {
+      display: inline-flex;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      gap: 2px;
+    }
+    .layout-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+    .layout-btn.active {
+      background: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* 3-Theme Switcher */
+    .theme-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 99px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .theme-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+    .theme-pill:hover { color: var(--text-primary); }
+    .theme-pill.active {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      box-shadow: var(--accent-glow);
+    }
+
+    .vault-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-hover);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.82rem;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+    .vault-btn:hover {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      box-shadow: var(--accent-glow);
+    }
+
+    .vault-count {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid currentColor;
+    }
+
+    /* ==========================================================================
+       MAIN WORKSPACE (SIDEBAR + ARENA)
+       ========================================================================== */
+    .workspace {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: var(--topbar-h) 0 0 0;
+      background: rgba(2, 5, 12, 0.58);
+      backdrop-filter: blur(3px);
+      z-index: 45;
+    }
+    .sidebar-backdrop.show { display: block; }
+
+    /* ---------- SIDEBAR ---------- */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      transition: margin-left var(--transition-med), transform var(--transition-med), opacity var(--transition-med);
+      overflow: hidden;
+    }
+
+    .sidebar.collapsed {
+      margin-left: calc(var(--sidebar-w) * -1);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .sidebar-actions {
+      padding: 14px;
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .new-chat-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--accent-contrast);
+      font-weight: 700;
+      font-size: 0.86rem;
+      box-shadow: var(--accent-glow);
+      transition: transform var(--transition-fast), filter var(--transition-fast);
+    }
+    .new-chat-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .sidebar-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 12px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+      padding: 0 4px 6px;
+    }
+
+    .section-head-action {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.72rem;
+    }
+    .section-head-action:hover { text-decoration: underline; }
+
+    .model-roster {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .roster-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      transition: all var(--transition-fast);
+      position: relative;
+    }
+    .roster-item:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+    }
+    .roster-item.enabled {
+      border-color: var(--border-strong);
+    }
+
+    .roster-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .provider-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent);
+    }
+
+    .roster-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .roster-title {
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Floating hover tooltip (never clipped by sidebar scroll) */
+    .hover-tooltip {
+      position: fixed;
+      z-index: 300;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 120ms ease, transform 120ms ease;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      box-shadow: var(--card-shadow);
+      max-width: 280px;
+    }
+    .hover-tooltip.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .hover-tooltip-title {
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--accent);
+    }
+    .hover-tooltip-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .contrib-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.8rem;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+    .contrib-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--bg-hover);
+    }
+
+    .contrib-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .contrib-card {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .contrib-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--accent-contrast);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--warning);
+      box-shadow: 0 0 6px var(--warning);
+    }
+    .status-dot.ready {
+      background: var(--success);
+      box-shadow: 0 0 7px var(--success);
+    }
+
+    .roster-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .free-pill {
+      font-size: 0.6rem;
+      padding: 0 5px;
+      border-radius: 4px;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .paid-pill {
+      font-size: 0.58rem;
+      padding: 0 5px;
+      border-radius: 4px;
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--warning);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .roster-group-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 6px 4px 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .roster-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .mini-key-btn {
+      font-size: 0.68rem;
+      font-family: var(--font-mono);
+      padding: 3px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+    .mini-key-btn:hover, .mini-key-btn.missing {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      width: 34px;
+      height: 19px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: var(--bg-app);
+      border: 1px solid var(--border-subtle);
+      border-radius: 99px;
+      transition: all var(--transition-fast);
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 13px;
+      width: 13px;
+      left: 2px;
+      top: 2px;
+      background: var(--text-muted);
+      border-radius: 50%;
+      transition: all var(--transition-fast);
+    }
+    .switch input:checked + .slider {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .switch input:checked + .slider::before {
+      transform: translateX(15px);
+      background: var(--accent-contrast);
+    }
+
+    .add-custom-btn {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border-strong);
+      background: transparent;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all var(--transition-fast);
+    }
+    .add-custom-btn:hover {
+      background: var(--bg-hover);
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all var(--transition-fast);
+    }
+    .history-item:hover {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+    .history-item.active {
+      background: var(--bg-hover);
+      border-color: var(--border-subtle);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .history-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+    .history-del {
+      opacity: 0;
+      color: var(--danger);
+      padding: 2px 4px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+    }
+    .history-item:hover .history-del { opacity: 1; }
+
+    /* ==========================================================================
+       MAIN STAGE (ARENA + COMPOSER)
+       ========================================================================== */
+    .main-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      position: relative;
+    }
+
+    /* Arena Info Strip */
+    .arena-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(0, 0, 0, 0.12);
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+    html[data-theme="light"] .arena-bar {
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .arena-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .chip.highlight {
+      border-color: var(--border-strong);
+      color: var(--accent);
+      background: var(--bg-hover);
+    }
+
+    /* Multi-Model Comparison Columns */
+    .arena-columns {
+      flex: 1;
+      min-height: 0;
+      padding: 14px 16px;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(340px, 1fr);
+      gap: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .arena-columns.grid-mode {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      grid-auto-rows: minmax(380px, 1fr);
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    .arena-columns.single-focus {
+      grid-auto-flow: row;
+      grid-template-columns: 1fr;
+      overflow-y: auto;
+    }
+
+    .model-column {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      position: relative;
+      transition: border-color var(--transition-fast);
+    }
+    .model-column:hover { border-color: var(--border-strong); }
+    .model-column.winner {
+      border-color: var(--success);
+      box-shadow: 0 0 0 1px var(--success), var(--card-shadow);
+    }
+
+    /* Cyber HUD corner accents */
+    html[data-theme="cyber"] .model-column::before,
+    html[data-theme="cyber"] .model-column::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+      z-index: 5;
+    }
+    html[data-theme="cyber"] .model-column::before {
+      top: 0; left: 0;
+      border-top: 2px solid var(--accent);
+      border-left: 2px solid var(--accent);
+    }
+    html[data-theme="cyber"] .model-column::after {
+      bottom: 0; right: 0;
+      border-bottom: 2px solid var(--accent-2);
+      border-right: 2px solid var(--accent-2);
+    }
+
+    .col-header {
+      padding: 11px 13px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .col-header-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .col-title-wrap { min-width: 0; }
+    .col-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .variant-select {
+      margin-top: 2px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 5px;
+      padding: 2px 6px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      max-width: 195px;
+      outline: none;
+    }
+    .variant-select:focus { border-color: var(--accent); }
+
+    .col-header-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .col-btn {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all var(--transition-fast);
+    }
+    .col-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .col-btn.primary {
+      border-color: var(--border-strong);
+      color: var(--accent);
+      background: var(--bg-hover);
+    }
+    .col-btn.active {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+
+    .col-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .empty-col {
+      margin: auto;
+      text-align: center;
+      max-width: 290px;
+      padding: 18px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .empty-col-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--bg-hover);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+
+    .empty-col h4 {
+      margin: 0;
+      font-size: 0.96rem;
+      font-family: var(--font-display);
+    }
+
+    .empty-col p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .cta-key-btn {
+      margin-top: 4px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--accent-contrast);
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--accent-glow);
+    }
+    .cta-key-btn:hover { filter: brightness(1.08); }
+
+    /* Message Bubbles */
+    .msg {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      animation: fadeUp 180ms ease-out;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      max-width: 90%;
+      background: var(--bg-hover);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .msg-user-ctx {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .msg-ai {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      font-size: 0.89rem;
+      word-break: break-word;
+    }
+
+    .msg-ai.error {
+      border-color: rgba(244, 63, 94, 0.45);
+      background: rgba(244, 63, 94, 0.08);
+    }
+
+    .msg-ai-body p { margin: 0 0 9px; }
+    .msg-ai-body p:last-child { margin-bottom: 0; }
+    .msg-ai-body h1, .msg-ai-body h2, .msg-ai-body h3, .msg-ai-body h4 {
+      margin: 10px 0 6px;
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      color: var(--accent);
+    }
+    .msg-ai-body ul, .msg-ai-body ol {
+      margin: 6px 0;
+      padding-left: 20px;
+    }
+    .msg-ai-body blockquote {
+      margin: 8px 0;
+      padding: 6px 10px;
+      border-left: 3px solid var(--accent);
+      background: var(--bg-hover);
+      border-radius: 4px;
+      color: var(--text-secondary);
+    }
+    .msg-ai-body code {
+      font-family: var(--font-mono);
+      font-size: 0.82em;
+      background: var(--bg-code);
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border-subtle);
+    }
+    .code-block-wrap {
+      margin: 8px 0;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-code);
+      overflow: hidden;
+    }
+    .code-block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+    .code-copy-btn {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .code-copy-btn:hover { background: var(--bg-hover); }
+    .code-block-wrap pre {
+      margin: 0;
+      padding: 10px 12px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.45;
+    }
+    .code-block-wrap pre code {
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    .msg-ai-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .msg-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .act-btn {
+      padding: 3px 7px;
+      border-radius: 5px;
+      color: var(--text-secondary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.7rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all var(--transition-fast);
+    }
+    .act-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .act-btn.active {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .typing-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 0;
+    }
+    .typing-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: bounce 1.1s infinite ease-in-out;
+    }
+    .typing-dots span:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+
+    /* ==========================================================================
+       BOTTOM COMPOSER (TEXT CONTEXT ONLY — NO PHOTO/VIDEO)
+       ========================================================================== */
+    .composer-wrap {
+      padding: 10px 18px calc(14px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-sidebar);
+      flex-shrink: 0;
+    }
+
+    .composer-box {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 10px 12px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .context-preview {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-hover);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent);
+    }
+    .context-preview.show { display: flex; }
+
+    .composer-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      resize: none;
+      background: transparent;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      min-height: 44px;
+      max-height: 150px;
+    }
+    .composer-input::placeholder { color: var(--text-muted); }
+
+    .composer-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .composer-tools-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .tool-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: all var(--transition-fast);
+    }
+    .tool-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .tool-pill.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--bg-hover);
+    }
+
+    .text-only-badge {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .composer-tools-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .send-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 18px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--accent-contrast);
+      font-weight: 700;
+      font-size: 0.86rem;
+      box-shadow: var(--accent-glow);
+      transition: all var(--transition-fast);
+    }
+    .send-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .send-btn.stop {
+      background: var(--danger);
+      color: #fff;
+      box-shadow: none;
+    }
+
+    /* ==========================================================================
+       MODALS (KEY VAULT, ADD KEY + PORTAL, TEXT CONTEXT, CUSTOM MODEL)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 5, 12, 0.72);
+      backdrop-filter: blur(7px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: modalIn 180ms ease-out;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.97) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-header {
+      padding: 15px 18px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .modal-body {
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-footer {
+      padding: 13px 18px;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .field-input, .field-textarea, .field-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color var(--transition-fast);
+    }
+    .field-input:focus, .field-textarea:focus, .field-select:focus {
+      border-color: var(--accent);
+    }
+    .field-textarea { min-height: 120px; resize: vertical; font-family: var(--font-mono); font-size: 0.82rem; }
+
+    .portal-banner {
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-hover);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+    }
+
+    .portal-link-btn {
+      padding: 6px 11px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      font-weight: 700;
+      font-size: 0.76rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .btn-secondary {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.83rem;
+    }
+    .btn-secondary:hover { border-color: var(--border-strong); }
+
+    .btn-primary {
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--accent-contrast);
+      font-weight: 700;
+      font-size: 0.83rem;
+      box-shadow: var(--accent-glow);
+    }
+    .btn-danger {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: var(--danger);
+      font-weight: 600;
+      font-size: 0.83rem;
+    }
+
+    /* Vault Table Cards */
+    .vault-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 10px;
+    }
+
+    .vault-card {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .vault-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .vault-card-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .smart-paste-box {
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-hover);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .smart-paste-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .vault-inline-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .vault-inline-input {
+      flex: 1;
+      min-width: 0;
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      outline: none;
+    }
+    .vault-inline-input:focus { border-color: var(--accent); }
+
+    .quickstart-banner {
+      margin: 10px 16px 0;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .quickstart-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .quickstart-steps {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    details.adv-box {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      background: var(--bg-elevated);
+    }
+    details.adv-box summary {
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      user-select: none;
+    }
+
+    /* Toast */
+    .toast-stack {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 200;
+      pointer-events: none;
+    }
+    .toast {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: var(--card-shadow);
+      animation: fadeUp 160ms ease-out;
+    }
+
+    /* Language & Voice Controls */
+    .lang-pill-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 99px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-pill {
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+    .lang-pill.active {
+      background: var(--accent-2);
+      color: var(--accent-contrast);
+    }
+
+    .mic-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: all var(--transition-fast);
+    }
+    .mic-btn:hover { background: var(--bg-hover); }
+    .mic-btn.recording {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+      animation: micPulse 1.2s infinite ease-in-out;
+    }
+    @keyframes micPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55); }
+      50% { box-shadow: 0 0 0 8px rgba(244, 63, 94, 0); }
+    }
+
+    .voice-live-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(244, 63, 94, 0.12);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      font-size: 0.78rem;
+      color: var(--text-primary);
+    }
+    .voice-live-bar.show { display: flex; }
+
+    .mobile-model-tabs {
+      display: none;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-sidebar);
+      flex-shrink: 0;
+      -webkit-overflow-scrolling: touch;
+    }
+    .mobile-model-tab {
+      padding: 6px 11px;
+      border-radius: 99px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .mobile-model-tab.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--bg-hover);
+    }
+
+    .mobile-sidebar-only { display: none; }
+
+    @media (max-width: 880px) {
+      :root { --topbar-h: 56px; }
+      .topbar { padding: 0 10px; gap: 6px; }
+      .topbar-center { display: none; }
+      .brand-sub, .brand-tag { display: none; }
+      .brand-name { font-size: 0.94rem; }
+      .theme-pill span:last-child { display: none; }
+      .theme-pill { padding: 5px 8px; }
+      .vault-btn span:not(.vault-count) { display: none; }
+      .vault-btn { padding: 6px 9px; }
+      .contrib-btn span { display: none; }
+      .contrib-btn { padding: 6px 8px; }
+      .lang-pill { padding: 4px 8px; font-size: 0.72rem; }
+      .mobile-sidebar-only { display: block; }
+      .mobile-model-tabs { display: flex; }
+      .sidebar {
+        position: fixed;
+        top: var(--topbar-h);
+        bottom: 0;
+        left: 0;
+        z-index: 50;
+        width: min(84vw, 310px);
+        transform: translateX(0);
+        margin-left: 0;
+      }
+      .sidebar.collapsed {
+        margin-left: 0;
+        transform: translateX(-105%);
+      }
+      .arena-bar { padding: 7px 12px; }
+      .arena-columns {
+        padding: 10px;
+        gap: 10px;
+        grid-auto-columns: calc(100vw - 20px);
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+      }
+      .arena-columns.grid-mode {
+        grid-template-columns: 1fr;
+        grid-auto-rows: minmax(320px, auto);
+      }
+      .model-column { scroll-snap-align: start; }
+      .col-header { padding: 9px 10px; }
+      .variant-select { max-width: 145px; }
+      .composer-wrap { padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px)); }
+      .composer-box { padding: 8px 10px; border-radius: 14px; }
+      .composer-input { font-size: 16px; min-height: 40px; }
+      .text-only-badge, #targetChip { display: none; }
+      .tool-pill, .mic-btn, .send-btn, .act-btn, .col-btn { min-height: 36px; }
+      .send-btn { padding: 8px 14px; }
+      .modal { max-height: 92dvh; }
+    }
+
+    @media (max-width: 560px) {
+      .custom-two-col { grid-template-columns: 1fr !important; }
+    }
+
+    /* ==========================================================================
+       LOGIN SCREEN OVERLAY
+       ========================================================================== */
+    .login-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 260;
+      background-color: var(--bg-app);
+      background-image: var(--grid-bg);
+      background-size: var(--grid-size);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .login-screen.hidden { display: none; }
+
+    .login-topbar {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      display: flex;
+      gap: 8px;
+      z-index: 265;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--card-shadow), var(--accent-glow);
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+    }
+    html[data-theme="cyber"] .login-card::before,
+    html[data-theme="cyber"] .login-card::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+    }
+    html[data-theme="cyber"] .login-card::before {
+      top: 0; left: 0;
+      border-top: 2px solid var(--accent);
+      border-left: 2px solid var(--accent);
+    }
+    html[data-theme="cyber"] .login-card::after {
+      bottom: 0; right: 0;
+      border-bottom: 2px solid var(--accent-2);
+      border-right: 2px solid var(--accent-2);
+    }
+
+    .login-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .login-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .login-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+    }
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 99px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+    .user-chip:hover { border-color: var(--danger); color: var(--danger); }
+    @media (max-width: 880px) {
+      .user-chip span.user-name-txt { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ==================== LOGIN SCREEN ==================== -->
+  <section class="login-screen" id="loginScreen" aria-label="Nexora AI Login">
+    <div class="login-topbar">
+      <div class="theme-switcher" role="group" aria-label="Login Theme selector">
+        <button class="theme-pill active" data-theme="cyber" title="Cyber Theme"><span>⚡</span><span>Cyber</span></button>
+        <button class="theme-pill" data-theme="dark" title="Dark Theme"><span>🌙</span><span>Dark</span></button>
+        <button class="theme-pill" data-theme="light" title="Light Theme"><span>☀️</span><span>Light</span></button>
+      </div>
+    </div>
+
+    <form class="login-card" id="loginForm">
+      <div class="login-brand">
+        <div class="brand-logo" style="width:44px; height:44px;" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/>
+            <circle cx="12" cy="12" r="3"/>
+            <line x1="12" y1="2" x2="12" y2="9"/>
+            <line x1="21" y1="17" x2="14.6" y2="13.5"/>
+            <line x1="3" y1="17" x2="9.4" y2="13.5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="login-title">NEXORA AI</div>
+          <div class="login-sub">DTL MULTI-MODEL ACCESS PORTAL</div>
+        </div>
+      </div>
+
+      <div style="font-size:0.84rem; color:var(--text-secondary);">
+        Sign in to access the Free-First Multi-AI Text & Voice Arena. Created by <strong>Sangratna Borde</strong> (PREC).
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="loginNameInput">Your Name</label>
+        <input type="text" id="loginNameInput" class="field-input" style="font-size:16px;" placeholder="e.g. Sangratna Borde" required autocomplete="name" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="loginPassInput">Access Passcode (Optional for Demo)</label>
+        <input type="password" id="loginPassInput" class="field-input" style="font-size:16px;" placeholder="Enter workspace passcode or leave blank" autocomplete="current-password" />
+      </div>
+
+      <button type="submit" class="btn-primary" style="width:100%; padding:11px 16px; font-size:0.92rem;">
+        Enter Nexora AI →
+      </button>
+
+      <button type="button" class="btn-secondary" id="quickLeaderLoginBtn" style="width:100%; padding:10px 14px;">
+        ⚡ Quick Sign In as Sangratna Borde (Leader)
+      </button>
+    </form>
+  </section>
+
+  <div class="app-shell">
+    <!-- ==================== TOPBAR ==================== -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn" id="toggleSidebarBtn" title="Toggle Model Roster & History" aria-label="Toggle sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/>
+              <circle cx="12" cy="12" r="3"/>
+              <line x1="12" y1="2" x2="12" y2="9"/>
+              <line x1="21" y1="17" x2="14.6" y2="13.5"/>
+              <line x1="3" y1="17" x2="9.4" y2="13.5"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-name">
+              NEXORA AI
+              <span class="brand-tag" id="themeBadge">CYBER CORE</span>
+            </div>
+            <div class="brand-sub">MULTI-AI TEXT ARENA // BYOK</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <div class="mode-select-wrap" title="System persona applied to all models">
+          <label for="personaSelect">Mode</label>
+          <select id="personaSelect" class="mode-select">
+            <option value="general">Balanced Assistant</option>
+            <option value="architect">Code & System Architect</option>
+            <option value="analyst">Deep Research Analyst</option>
+            <option value="concise">Direct & Concise</option>
+            <option value="writer">Structured Writer</option>
+          </select>
+        </div>
+
+        <div class="layout-toggle" role="group" aria-label="Arena layout">
+          <button class="layout-btn active" data-layout="columns" title="Side-by-side columns (AI Fiesta style)">Columns</button>
+          <button class="layout-btn" data-layout="grid" title="Wrap into responsive grid">Grid</button>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="lang-pill-group" role="group" aria-label="Language selector" title="Chat & Voice Language (English / Marathi)">
+          <button class="lang-pill active" data-lang="en">EN</button>
+          <button class="lang-pill" data-lang="mr">मराठी</button>
+        </div>
+
+        <div class="theme-switcher" role="group" aria-label="Theme selector">
+          <button class="theme-pill active" data-theme="cyber" title="Robotic Cyber HUD Theme">
+            <span>⚡</span><span>Cyber</span>
+          </button>
+          <button class="theme-pill" data-theme="dark" title="Obsidian Dark Theme">
+            <span>🌙</span><span>Dark</span>
+          </button>
+          <button class="theme-pill" data-theme="light" title="Daylight Light Theme">
+            <span>☀️</span><span>Light</span>
+          </button>
+        </div>
+
+        <button class="contrib-btn" id="openContributorsBtn" title="Project Contributors">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span id="contribBtnLabel">Contributions</span>
+        </button>
+
+        <button class="vault-btn" id="openVaultBtn" title="Manage all AI API keys & portals">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+          <span id="vaultBtnLabel">API Keys</span>
+          <span class="vault-count" id="vaultCountBadge">0/9</span>
+        </button>
+
+        <button class="user-chip" id="logoutBtn" title="Signed in — click to lock / switch user">
+          <span>👤</span>
+          <span class="user-name-txt" id="activeUserLabel">User</span>
+          <span style="font-size:0.68rem; color:var(--text-muted);">⎋</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== WORKSPACE ==================== -->
+    <div class="workspace">
+      <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-actions">
+          <button class="new-chat-btn" id="newChatBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span id="newChatBtnLabel">New Nexora AI Chat</span>
+          </button>
+        </div>
+
+        <div class="sidebar-scroll">
+          <div class="mobile-sidebar-only">
+            <div class="section-head"><span>Mode & Layout</span></div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <select id="mobilePersonaSelect" class="field-select" style="padding:8px 10px; font-size:0.84rem;">
+                <option value="general">Balanced Assistant</option>
+                <option value="architect">Code & System Architect</option>
+                <option value="analyst">Deep Research Analyst</option>
+                <option value="concise">Direct & Concise</option>
+                <option value="writer">Structured Writer</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <div class="section-head">
+              <span>AI Model Roster</span>
+              <button class="section-head-action" id="enableFreeBtn">Free Priority</button>
+            </div>
+            <div class="model-roster" id="modelRoster"></div>
+          </div>
+
+          <button class="add-custom-btn" id="openCustomModelBtn">
+            <span>+ Add Custom AI Model</span>
+          </button>
+
+          <div>
+            <div class="section-head">
+              <span>Saved Text Chats</span>
+              <button class="section-head-action" id="clearHistoryBtn">Clear</button>
+            </div>
+            <div class="history-list" id="historyList"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN STAGE -->
+      <main class="main-stage">
+        <div class="arena-bar">
+          <div class="arena-status" id="arenaStatus"></div>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <button class="col-btn primary" id="oneClickPasteBtn" title="Already copied an API key? Click once to auto-detect, save, and configure everything!">
+              ⚡ 1-Click Paste Key
+            </button>
+            <button class="col-btn" id="autoSpeakBtn" title="Automatically read AI replies aloud">
+              <span>🔊</span><span id="autoSpeakLabel">Auto-Voice: Off</span>
+            </button>
+            <button class="col-btn" id="stopSpeakBtn" style="display:none; border-color:var(--danger); color:var(--danger);">⏹ Stop Audio</button>
+            <button class="col-btn" id="resetFocusBtn" style="display:none;">Back to Multi-AI View</button>
+            <button class="col-btn" id="openVaultQuickBtn">Manage Keys</button>
+          </div>
+        </div>
+
+        <div class="mobile-model-tabs" id="mobileModelTabs" aria-label="Switch AI model"></div>
+
+        <div class="quickstart-banner" id="quickstartBanner" style="display:none;">
+          <div class="quickstart-head">
+            <div>
+              <strong style="color:var(--accent); font-family:var(--font-display);">⚡ Easy 30-Second Setup (Beginner Friendly)</strong>
+              <div style="font-size:0.8rem; color:var(--text-secondary);">
+                1. Click a free AI button to open its key page &nbsp;→&nbsp; 2. Copy your key &nbsp;→&nbsp; 3. Paste it below. We auto-detect the AI and pick the best model!
+              </div>
+            </div>
+            <button class="col-btn" id="dismissQuickstartBtn">Hide</button>
+          </div>
+          <div class="quickstart-steps">
+            <button class="col-btn primary" data-add-key="gemini">1. Get Free Gemini Key ↗</button>
+            <button class="col-btn primary" data-add-key="groq">1. Get Free Groq Key ↗</button>
+            <button class="col-btn primary" data-add-key="openrouter">1. Get Free OpenRouter Key ↗</button>
+            <div style="flex:1; min-width:220px; display:flex; gap:6px;">
+              <input type="password" id="quickSmartKeyInput" class="vault-inline-input" placeholder="Paste ANY API key here — configures automatically!" autocomplete="off" />
+              <button class="btn-primary" id="quickSmartPasteBtn" style="padding:7px 12px; white-space:nowrap;">⚡ 1-Click Paste</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="arena-columns" id="arenaColumns"></section>
+
+        <!-- COMPOSER -->
+        <div class="composer-wrap">
+          <div class="composer-box">
+            <div class="voice-live-bar" id="voiceLiveBar">
+              <span id="voiceLiveText">🎙️ Listening...</span>
+              <button class="col-btn" id="stopVoiceInputBtn">Stop</button>
+            </div>
+
+            <div class="context-preview" id="contextPreview">
+              <span id="contextPreviewText">Text Context Attached</span>
+              <button class="col-btn" id="clearContextBtn">Remove</button>
+            </div>
+
+            <textarea
+              id="promptInput"
+              class="composer-input"
+              placeholder="Ask Nexora AI once — compare ChatGPT, OpenAI, Gemini, Claude, DeepSeek, Qwen & free models side-by-side (Text context only)..."
+              rows="2"
+            ></textarea>
+
+            <div class="composer-toolbar">
+              <div class="composer-tools-left">
+                <button class="mic-btn" id="voiceInputBtn" title="Speak your prompt in English or Marathi">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                  <span id="voiceInputLabel">Speak</span>
+                </button>
+
+                <button class="tool-pill" id="attachContextBtn" title="Add reference text or paste .txt/.md/.code context (No images or videos)">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                  <span id="attachCtxLabel">Text Context</span>
+                </button>
+
+                <button class="tool-pill" id="boostPromptBtn" title="AI Fiesta Prompt Enhancer: expand rough thoughts into a structured prompt">
+                  <span id="boostPromptLabel">✨ Boost</span>
+                </button>
+
+                <span class="text-only-badge" title="Media disabled by design">TEXT-ONLY</span>
+              </div>
+
+              <div class="composer-tools-right">
+                <span class="chip" id="targetChip">Target: All Active</span>
+                <button class="send-btn" id="sendBtn">
+                  <span>Send to All</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD / EDIT SINGLE API KEY ==================== -->
+  <div class="modal-backdrop" id="keyModalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="keyModalTitle">
+      <div class="modal-header">
+        <div class="modal-title" id="keyModalTitle">Add API Key</div>
+        <button class="icon-btn" data-close-modal="keyModalBackdrop" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="portal-banner">
+          <div>
+            <strong id="portalModelLabel">Provider Key Base</strong>
+            <div style="font-size:0.76rem; color:var(--text-secondary);" id="portalHintText">
+              Official API key page opened in a new tab. Copy your key and paste it below.
+            </div>
+          </div>
+          <a class="portal-link-btn" id="reopenPortalLink" href="#" target="_blank" rel="noopener noreferrer">
+            Open Key Base ↗
+          </a>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">
+            <span>Step 2: Paste your key below (auto-saves & sets best model!)</span>
+            <div style="display:flex; gap:10px;">
+              <button type="button" class="section-head-action" id="pasteSingleKeyBtn">⚡ 1-Click Paste & Finish</button>
+              <button type="button" class="section-head-action" id="toggleKeyVisibilityBtn">Show</button>
+            </div>
+          </div>
+          <input type="password" id="singleKeyInput" class="field-input" placeholder="Just paste your API key here — no extra clicks needed..." autocomplete="off" />
+        </div>
+
+        <div class="field-group" id="reuseOpenAiRow" style="display:none;">
+          <button type="button" class="btn-secondary" id="reuseOpenAiBtn">
+            Copy saved OpenAI / ChatGPT key into this slot
+          </button>
+        </div>
+
+        <div class="portal-banner" style="padding:9px 12px;">
+          <div style="font-size:0.8rem;">
+            <strong>Model ID:</strong> <span style="color:var(--success); font-weight:700;" id="singleAutoModelBadge">Automatic (Best Working Model)</span>
+          </div>
+        </div>
+
+        <details class="adv-box">
+          <summary>Advanced: Override Model ID manually (Optional — leave as-is for automatic)</summary>
+          <div class="field-group" style="margin-top:8px;">
+            <label class="field-label" for="singleModelIdInput">
+              <span>Active Model ID</span>
+              <button type="button" class="section-head-action" id="autoDetectSingleBtn">🔄 Auto-Pick Best</button>
+            </label>
+            <input type="text" id="singleModelIdInput" class="field-input" />
+          </div>
+        </details>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-danger" id="deleteSingleKeyBtn">Remove Key</button>
+        <button type="button" class="btn-secondary" data-close-modal="keyModalBackdrop">Cancel</button>
+        <button type="button" class="btn-primary" id="saveSingleKeyBtn">Save & Auto-Select Model</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: KEY VAULT (ALL PROVIDERS) ==================== -->
+  <div class="modal-backdrop" id="vaultModalBackdrop">
+    <div class="modal" style="max-width:860px;" role="dialog" aria-modal="true" aria-labelledby="vaultModalTitle">
+      <div class="modal-header">
+        <div class="modal-title" id="vaultModalTitle">Nexora API Key Vault (Zero Hardcoded Keys)</div>
+        <button class="icon-btn" data-close-modal="vaultModalBackdrop" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="smart-paste-box">
+          <div>
+            <strong style="color:var(--accent);">✨ Smart Paste Any API Key (Easiest Way!)</strong>
+            <div style="font-size:0.78rem; color:var(--text-secondary);">
+              Don't know which box to use? Paste <strong>any</strong> API key below — Nexora AI automatically detects the provider (Gemini, Groq, OpenRouter, GitHub, Cerebras, Hugging Face, Claude, OpenAI), picks the best Model ID, and enables it.
+            </div>
+          </div>
+          <div class="smart-paste-row">
+            <input type="password" id="vaultSmartKeyInput" class="field-input" style="flex:1; min-width:200px;" placeholder="Paste any API key (e.g. AIza..., gsk_..., sk-or-v1-..., github_pat_...)" autocomplete="off" />
+            <button type="button" class="btn-secondary" id="vaultSmartPasteBtn">📋 Paste</button>
+            <button type="button" class="btn-primary" id="vaultSmartAddBtn">Auto-Detect & Add</button>
+          </div>
+        </div>
+
+        <div class="portal-banner">
+          <div>
+            <strong>Or Add Multiple Free & Paid Keys Directly Below</strong>
+            <div style="font-size:0.77rem; color:var(--text-secondary);">
+              Click <strong>Get Key ↗</strong> to open the website, paste your keys into as many cards as you want, then click <strong>Save All Keys</strong>. Model IDs are chosen automatically!
+            </div>
+          </div>
+        </div>
+        <div class="vault-grid" id="vaultGrid"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-danger" id="clearAllKeysBtn">Clear All Saved Keys</button>
+        <button type="button" class="btn-secondary" data-close-modal="vaultModalBackdrop">Close</button>
+        <button type="button" class="btn-primary" id="saveAllVaultKeysBtn">Save All Keys & Auto-Pick Models</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: TEXT CONTEXT ONLY ==================== -->
+  <div class="modal-backdrop" id="contextModalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="contextModalTitle">
+      <div class="modal-header">
+        <div class="modal-title" id="contextModalTitle">Attach Text Context (Text-Only)</div>
+        <button class="icon-btn" data-close-modal="contextModalBackdrop" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="portal-banner">
+          <div>
+            <strong>Text-Only Workspace</strong>
+            <div style="font-size:0.77rem; color:var(--text-secondary);">
+              Paste notes, code, articles, or load a plain-text file (<code>.txt</code>, <code>.md</code>, <code>.json</code>, <code>.csv</code>, <code>.js</code>, <code>.py</code>). Photos and videos are intentionally disabled.
+            </div>
+          </div>
+          <label class="portal-link-btn" style="cursor:pointer;">
+            Load Text File
+            <input type="file" id="textFileInput" accept=".txt,.md,.csv,.json,.xml,.html,.css,.js,.ts,.py,.java,.log" style="display:none;" />
+          </label>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="contextTextarea">Reference Text Context</label>
+          <textarea id="contextTextarea" class="field-textarea" placeholder="Paste any text context here... It will be sent cleanly along with your next prompt."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="clearContextModalBtn">Clear</button>
+        <button type="button" class="btn-primary" id="saveContextBtn">Attach Text Context</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD CUSTOM AI MODEL ==================== -->
+  <div class="modal-backdrop" id="customModalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="customModalTitle">
+      <div class="modal-header">
+        <div class="modal-title" id="customModalTitle">Add Any AI Model Manually</div>
+        <button class="icon-btn" data-close-modal="customModalBackdrop" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-group">
+          <label class="field-label" for="customPresetSelect">Quick Template (Optional)</label>
+          <select id="customPresetSelect" class="field-select">
+            <option value="">-- Custom / Blank --</option>
+            <option value="grok">xAI Grok (api.x.ai)</option>
+            <option value="perplexity">Perplexity Sonar (api.perplexity.ai)</option>
+            <option value="together">Together AI Free/Credits (api.together.xyz)</option>
+            <option value="huggingface">Hugging Face Inference Router</option>
+            <option value="ollama">Local Ollama (No Key Needed - localhost:11434)</option>
+          </select>
+        </div>
+
+        <div class="custom-two-col" style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="field-group">
+            <label class="field-label" for="customNameInput">Display Name</label>
+            <input type="text" id="customNameInput" class="field-input" placeholder="e.g. Grok 3 / Ollama Llama" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="customProviderInput">Provider Label</label>
+            <input type="text" id="customProviderInput" class="field-input" placeholder="e.g. xAI / Local" />
+          </div>
+        </div>
+
+        <div class="custom-two-col" style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="field-group">
+            <label class="field-label" for="customFormatSelect">API Protocol</label>
+            <select id="customFormatSelect" class="field-select">
+              <option value="openai">OpenAI-Compatible (Chat Completions)</option>
+              <option value="gemini">Google Gemini REST</option>
+              <option value="anthropic">Anthropic Claude Messages</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="customModelIdInput">
+              <span>Model ID (Auto-detected if blank)</span>
+              <button type="button" class="section-head-action" id="autoDetectCustomBtn">🔄 Auto-Detect</button>
+            </label>
+            <input type="text" id="customModelIdInput" class="field-input" placeholder="Leave blank to auto-pick best model" />
+            <select id="customDetectedSelect" class="field-select" style="display:none; margin-top:4px;"></select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="customEndpointInput">API Endpoint URL</label>
+          <input type="url" id="customEndpointInput" class="field-input" placeholder="https://api.example.com/v1/chat/completions" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="customKeyUrlInput">Key Portal URL (auto-opens when clicking Add Key)</label>
+          <input type="url" id="customKeyUrlInput" class="field-input" placeholder="https://console.example.com/api-keys" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="customApiKeyInput">API Key (optional — leave blank to add later)</label>
+          <input type="password" id="customApiKeyInput" class="field-input" placeholder="Paste key or leave blank" autocomplete="off" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close-modal="customModalBackdrop">Cancel</button>
+        <button type="button" class="btn-primary" id="saveCustomModelBtn">Add AI Model</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONTRIBUTIONS ==================== -->
+  <div class="modal-backdrop" id="contributorsModalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="contribModalTitle">
+      <div class="modal-header">
+        <div class="modal-title" id="contribModalTitle">Nexora AI — Project Contributions</div>
+        <button class="icon-btn" data-close-modal="contributorsModalBackdrop" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="portal-banner">
+          <div>
+            <strong>DTL Project Team & Contributors</strong>
+            <div style="font-size:0.78rem; color:var(--text-secondary);">
+              Team members who contributed to designing, building, and presenting Nexora AI.
+            </div>
+          </div>
+        </div>
+        <div class="contrib-list" id="contribList"></div>
+
+        <div class="field-group" style="padding-top:8px; border-top:1px solid var(--border-subtle);">
+          <label class="field-label" for="newContribName">Add / Update Contributor</label>
+          <div class="custom-two-col" style="display:grid; grid-template-columns:1fr 1fr auto; gap:8px;">
+            <input type="text" id="newContribName" class="field-input" placeholder="Contributor Name" />
+            <input type="text" id="newContribRole" class="field-input" placeholder="Role (e.g. UI / API / Research)" />
+            <button type="button" class="btn-primary" id="addContribBtn">Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-primary" data-close-modal="contributorsModalBackdrop">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hover-tooltip" id="hoverTooltip" role="tooltip">
+    <div class="hover-tooltip-title" id="hoverTooltipTitle"></div>
+    <div class="hover-tooltip-sub" id="hoverTooltipSub"></div>
+  </div>
+
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script>
+    /* ==========================================================================
+       NEXORA AI — CLIENT ENGINE (ZERO HARDCODED KEYS, TEXT-ONLY CONTEXT)
+       ========================================================================== */
+    (function () {
+      'use strict';
+
+      const STORAGE_KEYS = {
+        THEME: 'nexora_theme_v1',
+        LAYOUT: 'nexora_layout_v1',
+        PERSONA: 'nexora_persona_v1',
+        LANG: 'nexora_lang_v1',
+        AUTO_VOICE: 'nexora_auto_voice_v1',
+        SESSION_USER: 'nexora_session_user_v1',
+        KEYS: 'nexora_api_keys_v1',
+        MODELS_STATE: 'nexora_models_state_v2',
+        CUSTOM_MODELS: 'nexora_custom_models_v1',
+        CONTRIBUTORS: 'nexora_contributors_v1',
+        CHATS: 'nexora_chats_v1',
+        ACTIVE_CHAT: 'nexora_active_chat_v1'
+      };
+
+      const CREATOR_BIO_TEXT =
+        'I am Sangratna Borde, a first-year Civil Engineering student at Pravara Rural Engineering College. I’m passionate about technology and problem-solving, which led me to create Nexora AI as the group leader for our DTL project. I’m always looking to learn, innovate, and build impactful solutions.';
+
+      const DEFAULT_CONTRIBUTORS = [
+        { name: 'Sangratna Borde', role: 'Group Leader & Creator (1st Year Civil Engg, PREC)' },
+        { name: 'Team Member 2', role: 'UI/UX & Theme Design' },
+        { name: 'Team Member 3', role: 'API Integration & Testing' },
+        { name: 'Team Member 4', role: 'Voice & Documentation' }
+      ];
+
+      const I18N = {
+        en: {
+          langCode: 'en-IN',
+          vaultBtn: 'API Keys',
+          contribBtn: 'Contributions',
+          newChat: 'New Nexora AI Chat',
+          speak: 'Speak',
+          listening: 'Listening...',
+          stop: 'Stop',
+          textCtx: 'Text Context',
+          boost: '✨ Boost',
+          sendAll: 'Send to All',
+          sendTo: (n) => `Send to ${n}`,
+          stopAll: 'Stop All',
+          autoVoiceOn: 'Auto-Voice: On',
+          autoVoiceOff: 'Auto-Voice: Off',
+          listen: '🔊 Listen',
+          speaking: '⏹ Stop',
+          placeholder: 'Ask Nexora AI once — compare free models (Gemini, Groq, OpenRouter, GitHub Models) & paid models side-by-side (Text context only)...',
+          replyInstr: 'Respond clearly in English unless the user asks for another language.',
+          voiceNoSupport: 'Voice input is not supported in this browser. Try Chrome, Edge, or Android Chrome.',
+          ttsNoSupport: 'Voice output is not supported in this browser.',
+          marathiVoiceTip: 'No Marathi voice found on this device — using Devanagari-compatible fallback voice.'
+        },
+        mr: {
+          langCode: 'mr-IN',
+          vaultBtn: 'API कीज',
+          contribBtn: 'योगदान',
+          newChat: 'नवीन Nexora AI चॅट',
+          speak: 'बोला',
+          listening: 'ऐकत आहे...',
+          stop: 'थांबवा',
+          textCtx: 'मजकूर संदर्भ',
+          boost: '✨ सुधारणा',
+          sendAll: 'सर्वांना पाठवा',
+          sendTo: (n) => `${n} ला पाठवा`,
+          stopAll: 'थांबवा',
+          autoVoiceOn: 'स्वयंचलित आवाज: सुरू',
+          autoVoiceOff: 'स्वयंचलित आवाज: बंद',
+          listen: '🔊 ऐका',
+          speaking: '⏹ थांबवा',
+          placeholder: 'Nexora AI ला विचारा — Gemini, Groq, OpenRouter आणि इतर मोफत मॉडेल्सची उत्तरे एकाच वेळी पहा (फक्त मजकूर संदर्भ)...',
+          replyInstr: 'IMPORTANT: Always reply naturally in Marathi (मराठी, Devanagari script) unless the user specifically writes or asks for code/English.',
+          voiceNoSupport: 'या ब्राउझरमध्ये व्हॉइस इनपुट उपलब्ध नाही. कृपया Chrome, Edge किंवा Android Chrome वापरा.',
+          ttsNoSupport: 'या ब्राउझरमध्ये व्हॉइस आउटपुट उपलब्ध नाही.',
+          marathiVoiceTip: 'या डिव्हाइसवर मराठी आवाज पॅक आढळला नाही — देवनागरी सुसंगत आवाज वापरत आहे.'
+        }
+      };
+
+      const PERSONAS = {
+        general: 'You are a helpful, accurate, and insightful AI assistant. Use clean formatting.',
+        architect: 'You are a senior software and systems architect. Provide production-grade technical reasoning, clean code, and trade-offs.',
+        analyst: 'You are a deep research analyst. Break down problems systematically with clear evidence, pros/cons, and structured takeaways.',
+        concise: 'Be direct, concise, and high-signal. Avoid filler while keeping all critical facts.',
+        writer: 'You are a skilled editor and structured communicator. Write clearly with strong flow and polish.'
+      };
+
+      // Primary Priority: Free-of-cost AI models first | Secondary Priority: Paid / Credit-based models
+      const DEFAULT_MODELS = [
+        // ---- PRIMARY PRIORITY: FREE MODELS ----
+        {
+          id: 'gemini',
+          shortName: 'Gemini',
+          name: 'Google Gemini (Free Tier)',
+          provider: 'Google AI Studio',
+          badge: 'FREE TIER',
+          freeTier: true,
+          priority: 'primary',
+          format: 'gemini',
+          endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',
+          keyUrl: 'https://aistudio.google.com/apikey',
+          keyPortalName: 'Google AI Studio',
+          defaultModel: 'gemini-3.6-flash',
+          variants: ['gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.5-flash'],
+          enabled: true,
+          color: '#4285f4',
+          icon: 'gemini'
+        },
+        {
+          id: 'groq',
+          shortName: 'Groq',
+          name: 'Groq Free LPU Cloud',
+          provider: 'Groq LPU Cloud',
+          badge: 'FREE TIER',
+          freeTier: true,
+          priority: 'primary',
+          format: 'openai',
+          endpoint: 'https://api.groq.com/openai/v1/chat/completions',
+          keyUrl: 'https://console.groq.com/keys',
+          keyPortalName: 'GroqCloud Console',
+          defaultModel: 'llama-3.3-70b-versatile',
+          variants: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'qwen-qwq-32b', 'deepseek-r1-distill-llama-70b'],
+          enabled: true,
+          color: '#f55036',
+          icon: 'bolt'
+        },
+        {
+          id: 'openrouter',
+          shortName: 'OpenRouter',
+          name: 'OpenRouter Free Models (:free)',
+          provider: 'OpenRouter :free',
+          badge: 'FREE TIER',
+          freeTier: true,
+          priority: 'primary',
+          format: 'openai',
+          endpoint: 'https://openrouter.ai/api/v1/chat/completions',
+          keyUrl: 'https://openrouter.ai/keys',
+          keyPortalName: 'OpenRouter Keys',
+          defaultModel: 'deepseek/deepseek-r1:free',
+          variants: [
+            'deepseek/deepseek-r1:free',
+            'qwen/qwen3-235b-a22b:free',
+            'meta-llama/llama-3.3-70b-instruct:free',
+            'google/gemma-3-27b-it:free',
+            'mistralai/mistral-small-3.1-24b-instruct:free'
+          ],
+          enabled: true,
+          color: '#06b6d4',
+          icon: 'router'
+        },
+        {
+          id: 'github',
+          shortName: 'GitHub',
+          name: 'GitHub Models (Free Tier)',
+          provider: 'GitHub Free Tier',
+          badge: 'FREE TIER',
+          freeTier: true,
+          priority: 'primary',
+          format: 'openai',
+          endpoint: 'https://models.inference.ai.azure.com/chat/completions',
+          keyUrl: 'https://github.com/settings/tokens',
+          keyPortalName: 'GitHub Personal Access Tokens',
+          defaultModel: 'gpt-4o-mini',
+          variants: ['gpt-4o-mini', 'Meta-Llama-3.3-70B-Instruct', 'DeepSeek-R1', 'Phi-4'],
+          enabled: true,
+          color: '#22c55e',
+          icon: 'bolt'
+        },
+        {
+          id: 'cerebras',
+          shortName: 'Cerebras',
+          name: 'Cerebras Cloud (Free Tier)',
+          provider: 'Cerebras Cloud',
+          badge: 'FREE TIER',
+          freeTier: true,
+          priority: 'primary',
+          format: 'openai',
+          endpoint: 'https://api.cerebras.ai/v1/chat/completions',
+          keyUrl: 'https://cloud.cerebras.ai/',
+          keyPortalName: 'Cerebras Cloud Console',
+          defaultModel: 'llama-3.3-70b',
+          variants: ['llama-3.3-70b', 'llama3.1-8b', 'qwen-3-32b'],
+          enabled: false,
+          color: '#a855f7',
+          icon: 'bolt'
+        },
+        {
+          id: 'mistral',
+          shortName: 'Mistral',
+          name: 'Mistral La Plateforme (Free)',
+          provider: 'Mistral La Plateforme',
+          badge: 'FREE TIER',
+          freeTier: true,
+          priority: 'primary',
+          format: 'openai',
+          endpoint: 'https://api.mistral.ai/v1/chat/completions',
+          keyUrl: 'https://console.mistral.ai/api-keys',
+          keyPortalName: 'Mistral Console',
+          defaultModel: 'mistral-small-latest',
+          variants: ['mistral-small-latest', 'open-mistral-nemo', 'codestral-latest'],
+          enabled: false,
+          color: '#ff7000',
+          icon: 'spark'
+        },
+        {
+          id: 'huggingface',
+          shortName: 'HuggingFace',
+          name: 'Hugging Face Free Inference',
+          provider: 'HF Inference Router',
+          badge: 'FREE TIER',
+          freeTier: true,
+          priority: 'primary',
+          format: 'openai',
+          endpoint: 'https://router.huggingface.co/v1/chat/completions',
+          keyUrl: 'https://huggingface.co/settings/tokens',
+          keyPortalName: 'Hugging Face Tokens',
+          defaultModel: 'Qwen/Qwen2.5-72B-Instruct',
+          variants: ['Qwen/Qwen2.5-72B-Instruct', 'meta-llama/Llama-3.3-70B-Instruct', 'mistralai/Mistral-7B-Instruct-v0.3'],
+          enabled: false,
+          color: '#eab308',
+          icon: 'spark'
+        },
+        {
+          id: 'cohere',
+          shortName: 'Cohere',
+          name: 'Cohere Trial Tier (Free)',
+          provider: 'Cohere Trial Tier',
+          badge: 'FREE TIER',
+          freeTier: true,
+          priority: 'primary',
+          format: 'openai',
+          endpoint: 'https://api.cohere.com/compatibility/v1/chat/completions',
+          keyUrl: 'https://dashboard.cohere.com/api-keys',
+          keyPortalName: 'Cohere Dashboard',
+          defaultModel: 'command-a-03-2025',
+          variants: ['command-a-03-2025', 'command-r-08-2024'],
+          enabled: false,
+          color: '#39594d',
+          icon: 'router'
+        },
+        {
+          id: 'qwen',
+          shortName: 'Qwen',
+          name: 'Alibaba Qwen (Model Studio Free Quota)',
+          provider: 'Alibaba Model Studio',
+          badge: 'FREE QUOTA',
+          freeTier: true,
+          priority: 'primary',
+          format: 'openai',
+          endpoint: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions',
+          keyUrl: 'https://bailian.console.alibabacloud.com/?tab=model#/api-key',
+          keyPortalName: 'Alibaba Cloud Model Studio',
+          defaultModel: 'qwen-plus',
+          variants: ['qwen-plus', 'qwen-turbo', 'qwen-max', 'qwen2.5-72b-instruct'],
+          enabled: false,
+          color: '#8b5cf6',
+          icon: 'qwen'
+        },
+        {
+          id: 'ollama',
+          shortName: 'Ollama',
+          name: 'Ollama Local Device (No Key)',
+          provider: 'Local Device (No Key)',
+          badge: '100% FREE',
+          freeTier: true,
+          noKeyRequired: true,
+          priority: 'primary',
+          format: 'openai',
+          endpoint: 'http://localhost:11434/v1/chat/completions',
+          keyUrl: '',
+          keyPortalName: 'Localhost Ollama (No API Key Needed)',
+          defaultModel: 'llama3.2',
+          variants: ['llama3.2', 'qwen2.5', 'gemma3', 'deepseek-r1'],
+          enabled: false,
+          color: '#14b8a6',
+          icon: 'custom'
+        },
+        // ---- SECONDARY PRIORITY: PAID / API CREDITS ----
+        {
+          id: 'chatgpt',
+          shortName: 'ChatGPT',
+          name: 'OpenAI ChatGPT (Paid)',
+          provider: 'OpenAI (Paid)',
+          badge: 'PAID',
+          freeTier: false,
+          priority: 'secondary',
+          format: 'openai',
+          endpoint: 'https://api.openai.com/v1/chat/completions',
+          keyUrl: 'https://platform.openai.com/api-keys',
+          keyPortalName: 'OpenAI API Keys',
+          defaultModel: 'gpt-4o-mini',
+          variants: ['gpt-4o-mini', 'gpt-4o', 'gpt-4.1-mini'],
+          enabled: false,
+          color: '#10a37f',
+          icon: 'openai'
+        },
+        {
+          id: 'openai',
+          shortName: 'OpenAI',
+          name: 'OpenAI Reasoning Pro (Paid)',
+          provider: 'OpenAI Reasoning (Paid)',
+          badge: 'PAID',
+          freeTier: false,
+          priority: 'secondary',
+          format: 'openai',
+          endpoint: 'https://api.openai.com/v1/chat/completions',
+          keyUrl: 'https://platform.openai.com/api-keys',
+          keyPortalName: 'OpenAI API Keys',
+          defaultModel: 'o3-mini',
+          variants: ['o3-mini', 'o4-mini', 'gpt-4.1', 'gpt-4o'],
+          enabled: false,
+          color: '#34d399',
+          icon: 'openai'
+        },
+        {
+          id: 'claude',
+          shortName: 'Claude',
+          name: 'Anthropic Claude (Paid)',
+          provider: 'Anthropic (Paid)',
+          badge: 'PAID',
+          freeTier: false,
+          priority: 'secondary',
+          format: 'anthropic',
+          endpoint: 'https://api.anthropic.com/v1/messages',
+          keyUrl: 'https://console.anthropic.com/settings/keys',
+          keyPortalName: 'Anthropic Console',
+          defaultModel: 'claude-sonnet-4-20250514',
+          variants: ['claude-sonnet-4-20250514', 'claude-3-5-haiku-latest', 'claude-3-7-sonnet-latest'],
+          enabled: false,
+          color: '#d97757',
+          icon: 'claude'
+        },
+        {
+          id: 'deepseek',
+          shortName: 'DeepSeek',
+          name: 'DeepSeek Direct Platform (Paid)',
+          provider: 'DeepSeek Platform (Paid)',
+          badge: 'PAID',
+          freeTier: false,
+          priority: 'secondary',
+          format: 'openai',
+          endpoint: 'https://api.deepseek.com/chat/completions',
+          keyUrl: 'https://platform.deepseek.com/api_keys',
+          keyPortalName: 'DeepSeek Platform',
+          defaultModel: 'deepseek-chat',
+          variants: ['deepseek-chat', 'deepseek-reasoner'],
+          enabled: false,
+          color: '#4f6ef7',
+          icon: 'deepseek'
+        }
+      ];
+
+      // State
+      let state = {
+        theme: localStorage.getItem(STORAGE_KEYS.THEME) || 'cyber',
+        layout: localStorage.getItem(STORAGE_KEYS.LAYOUT) || 'columns',
+        persona: localStorage.getItem(STORAGE_KEYS.PERSONA) || 'general',
+        lang: localStorage.getItem(STORAGE_KEYS.LANG) || 'en',
+        autoVoice: localStorage.getItem(STORAGE_KEYS.AUTO_VOICE) === 'true',
+        apiKeys: loadJson(STORAGE_KEYS.KEYS, {}),
+        modelPrefs: loadJson(STORAGE_KEYS.MODELS_STATE, {}),
+        customModels: loadJson(STORAGE_KEYS.CUSTOM_MODELS, []),
+        contributors: loadJson(STORAGE_KEYS.CONTRIBUTORS, DEFAULT_CONTRIBUTORS),
+        chats: loadJson(STORAGE_KEYS.CHATS, []),
+        activeChatId: localStorage.getItem(STORAGE_KEYS.ACTIVE_CHAT) || null,
+        focusedModelId: null,     // when user wants to continue with ONLY 1 model
+        maximizedModelId: null,   // expand 1 column full width
+        attachedTextContext: '',
+        activeModalModelId: null,
+        controllers: {},          // AbortControllers for running requests
+        recognition: null,
+        isRecording: false,
+        speakingKey: null,
+        autoSpokenPromptTurn: false,
+        marathiWarned: false
+      };
+
+      // DOM refs
+      const $ = (id) => document.getElementById(id);
+      const els = {
+        sidebar: $('sidebar'),
+        sidebarBackdrop: $('sidebarBackdrop'),
+        toggleSidebarBtn: $('toggleSidebarBtn'),
+        themeBadge: $('themeBadge'),
+        personaSelect: $('personaSelect'),
+        mobilePersonaSelect: $('mobilePersonaSelect'),
+        vaultCountBadge: $('vaultCountBadge'),
+        modelRoster: $('modelRoster'),
+        historyList: $('historyList'),
+        arenaStatus: $('arenaStatus'),
+        mobileModelTabs: $('mobileModelTabs'),
+        arenaColumns: $('arenaColumns'),
+        promptInput: $('promptInput'),
+        sendBtn: $('sendBtn'),
+        targetChip: $('targetChip'),
+        resetFocusBtn: $('resetFocusBtn'),
+        contextPreview: $('contextPreview'),
+        contextPreviewText: $('contextPreviewText'),
+        voiceInputBtn: $('voiceInputBtn'),
+        voiceInputLabel: $('voiceInputLabel'),
+        voiceLiveBar: $('voiceLiveBar'),
+        voiceLiveText: $('voiceLiveText'),
+        autoSpeakBtn: $('autoSpeakBtn'),
+        autoSpeakLabel: $('autoSpeakLabel'),
+        stopSpeakBtn: $('stopSpeakBtn'),
+        toastStack: $('toastStack'),
+        // Modals
+        keyModalBackdrop: $('keyModalBackdrop'),
+        keyModalTitle: $('keyModalTitle'),
+        portalModelLabel: $('portalModelLabel'),
+        portalHintText: $('portalHintText'),
+        reopenPortalLink: $('reopenPortalLink'),
+        singleKeyInput: $('singleKeyInput'),
+        singleModelIdInput: $('singleModelIdInput'),
+        reuseOpenAiRow: $('reuseOpenAiRow'),
+        vaultModalBackdrop: $('vaultModalBackdrop'),
+        vaultGrid: $('vaultGrid'),
+        contextModalBackdrop: $('contextModalBackdrop'),
+        contextTextarea: $('contextTextarea'),
+        customModalBackdrop: $('customModalBackdrop')
+      };
+
+      function loadJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+      function saveJson(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+      }
+
+      function toast(msg) {
+        const div = document.createElement('div');
+        div.className = 'toast';
+        div.textContent = msg;
+        els.toastStack.appendChild(div);
+        setTimeout(() => div.remove(), 3100);
+      }
+
+      function getAllModels() {
+        const merged = [...DEFAULT_MODELS, ...state.customModels].map((m) => {
+          const pref = state.modelPrefs[m.id] || {};
+          const mergedVariants = Array.from(new Set([...(pref.discoveredVariants || []), ...(m.variants || []), m.defaultModel].filter(Boolean)));
+          return {
+            ...m,
+            variants: mergedVariants,
+            enabled: typeof pref.enabled === 'boolean' ? pref.enabled : !!m.enabled,
+            selectedVariant: pref.selectedVariant || m.defaultModel
+          };
+        });
+        return merged;
+      }
+
+      function getActiveChat() {
+        let chat = state.chats.find((c) => c.id === state.activeChatId);
+        if (!chat) {
+          chat = createNewChatObject();
+          state.chats.unshift(chat);
+          state.activeChatId = chat.id;
+          persistChats();
+        }
+        return chat;
+      }
+
+      function createNewChatObject() {
+        return {
+          id: 'chat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          title: 'New Nexora AI Chat',
+          createdAt: Date.now(),
+          turnsByModel: {} // { [modelId]: [ { id, role, content, context?, ms?, error?, liked?, ts } ] }
+        };
+      }
+
+      function persistChats() {
+        saveJson(STORAGE_KEYS.CHATS, state.chats.slice(0, 30));
+        localStorage.setItem(STORAGE_KEYS.ACTIVE_CHAT, state.activeChatId || '');
+      }
+
+      /* ==========================================================================
+         PROVIDER SVG ICONS
+         ========================================================================== */
+      function getProviderSvg(iconType) {
+        switch (iconType) {
+          case 'openai':
+            return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2a4.5 4.5 0 0 1 4.24 3A4.5 4.5 0 0 1 20 11.5a4.5 4.5 0 0 1-2.25 6.24A4.5 4.5 0 0 1 12 22a4.5 4.5 0 0 1-4.24-3A4.5 4.5 0 0 1 4 12.5a4.5 4.5 0 0 1 2.25-6.24A4.5 4.5 0 0 1 12 2z"/><circle cx="12" cy="12" r="2.2"/></svg>`;
+          case 'gemini':
+            return `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z"/></svg>`;
+          case 'claude':
+            return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/></svg>`;
+          case 'deepseek':
+            return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12c3-5 7-7 10-7s7 2 10 7c-3 5-7 7-10 7s-7-2-10-7z"/><circle cx="12" cy="12" r="2.8"/></svg>`;
+          case 'qwen':
+            return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 20 7 20 17 12 22 4 17 4 7 12 2"/><path d="M12 12l5 5"/></svg>`;
+          case 'bolt':
+            return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`;
+          case 'router':
+            return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><line x1="8.3" y1="10.9" x2="15.7" y2="7.1"/><line x1="8.3" y1="13.1" x2="15.7" y2="16.9"/></svg>`;
+          default:
+            return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3"/></svg>`;
+        }
+      }
+
+      /* ==========================================================================
+         THEME, LAYOUT & PERSONA
+         ========================================================================== */
+      function applyTheme(theme) {
+        state.theme = ['cyber', 'dark', 'light'].includes(theme) ? theme : 'cyber';
+        document.documentElement.setAttribute('data-theme', state.theme);
+        localStorage.setItem(STORAGE_KEYS.THEME, state.theme);
+
+        document.querySelectorAll('.theme-pill').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.theme === state.theme);
+        });
+
+        const labels = {
+          cyber: 'CYBER CORE',
+          dark: 'DARK STUDIO',
+          light: 'DAYLIGHT UI'
+        };
+        els.themeBadge.textContent = labels[state.theme];
+      }
+
+      function applyLayout(layout) {
+        state.layout = layout === 'grid' ? 'grid' : 'columns';
+        localStorage.setItem(STORAGE_KEYS.LAYOUT, state.layout);
+        document.querySelectorAll('.layout-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.layout === state.layout);
+        });
+        updateArenaLayoutClasses();
+      }
+
+      function updateArenaLayoutClasses() {
+        els.arenaColumns.classList.toggle('grid-mode', state.layout === 'grid' && !state.maximizedModelId);
+        els.arenaColumns.classList.toggle('single-focus', !!state.maximizedModelId);
+      }
+
+      /* ==========================================================================
+         SMART KEY AUTO-DETECTION & AUTOMATIC MODEL ID DISCOVERY
+         ========================================================================== */
+      function detectProviderByKey(rawKey) {
+        const k = (rawKey || '').trim();
+        if (!k) return null;
+        if (k.startsWith('AIza')) return 'gemini';
+        if (k.startsWith('gsk_')) return 'groq';
+        if (k.startsWith('sk-or-v1-') || k.startsWith('sk-or-')) return 'openrouter';
+        if (k.startsWith('ghp_') || k.startsWith('github_pat_') || k.startsWith('gho_')) return 'github';
+        if (k.startsWith('csk-')) return 'cerebras';
+        if (k.startsWith('hf_')) return 'huggingface';
+        if (k.startsWith('sk-ant-')) return 'claude';
+        if (k.startsWith('sk-proj-') || k.startsWith('sk-svcacct-')) return 'chatgpt';
+        if (k.startsWith('sk-')) return 'chatgpt';
+        return null;
+      }
+
+      async function discoverModelsFromEndpoint(format, endpoint, apiKey) {
+        try {
+          if (format === 'gemini' && apiKey) {
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+            if (!res.ok) return [];
+            const data = await res.json();
+            return (data.models || [])
+              .filter((m) => (m.supportedGenerationMethods || []).includes('generateContent'))
+              .map((m) => (m.name || '').replace(/^models\//, ''))
+              .filter((id) => id && !id.includes('embedding') && !id.includes('imagen'));
+          }
+
+          if (format === 'openai' && endpoint) {
+            const isOllama = endpoint.includes('11434');
+            const modelsUrl = isOllama
+              ? endpoint.replace(/\/v1\/chat\/completions.*/, '/api/tags')
+              : endpoint.replace(/\/chat\/completions.*$/, '/models');
+            const headers = {};
+            if (apiKey) headers['Authorization'] = `Bearer ${apiKey}`;
+            const res = await fetch(modelsUrl, { headers });
+            if (!res.ok) return [];
+            const data = await res.json();
+            if (isOllama && Array.isArray(data.models)) {
+              return data.models.map((m) => m.name).filter(Boolean);
+            }
+            if (Array.isArray(data.data)) {
+              return data.data.map((m) => m.id).filter(Boolean);
+            }
+            if (Array.isArray(data)) {
+              return data.map((m) => m.id || m.name).filter(Boolean);
+            }
+          }
+        } catch {}
+        return [];
+      }
+
+      async function autoDetectBestModel(model, apiKey) {
+        const live = await discoverModelsFromEndpoint(model.format, model.endpoint, apiKey);
+        if (!live.length) return { chosen: model.selectedVariant || model.defaultModel, discovered: [] };
+
+        // For OpenRouter, prioritize free ':free' models first
+        let pool = live;
+        if (model.id === 'openrouter') {
+          const freeOnly = live.filter((id) => id.endsWith(':free'));
+          if (freeOnly.length) pool = freeOnly;
+        }
+
+        // Prefer one of our curated recommended variants if it exists in the live account list
+        const preferred = (model.variants || []).find((v) => pool.includes(v));
+        const chosen = preferred || pool[0];
+        return { chosen, discovered: pool.slice(0, 12) };
+      }
+
+      async function saveAndAutoSelectKey(modelId, rawKey, manualVariant = '') {
+        const models = getAllModels();
+        const model = models.find((m) => m.id === modelId);
+        if (!model) return false;
+        const key = (rawKey || '').trim();
+
+        if (key) state.apiKeys[modelId] = key;
+        else delete state.apiKeys[modelId];
+        saveJson(STORAGE_KEYS.KEYS, state.apiKeys);
+
+        let chosenVariant = manualVariant.trim() || model.selectedVariant || model.defaultModel;
+        let discovered = [];
+        if (key && !manualVariant.trim()) {
+          const res = await autoDetectBestModel(model, key);
+          chosenVariant = res.chosen;
+          discovered = res.discovered;
+        }
+
+        state.modelPrefs[modelId] = {
+          ...(state.modelPrefs[modelId] || {}),
+          enabled: true,
+          selectedVariant: chosenVariant,
+          ...(discovered.length ? { discoveredVariants: discovered } : {})
+        };
+        saveJson(STORAGE_KEYS.MODELS_STATE, state.modelPrefs);
+        return chosenVariant;
+      }
+
+      async function smartAddAnyKey(rawKey) {
+        const key = (rawKey || '').trim();
+        if (!key) { toast('Paste an API key first.'); return false; }
+
+        const detectedId = detectProviderByKey(key);
+        if (!detectedId) {
+          toast('Could not auto-detect provider from key prefix — use the provider card below.');
+          return false;
+        }
+
+        const model = getAllModels().find((m) => m.id === detectedId);
+        const chosen = await saveAndAutoSelectKey(detectedId, key, '');
+        renderAll();
+        if (els.vaultModalBackdrop.classList.contains('open')) renderVaultGrid();
+        toast(`✅ Detected ${model ? model.name : detectedId}! Auto-picked model: ${chosen}`);
+        return true;
+      }
+
+      async function readClipboardTextSafe() {
+        try {
+          if (navigator.clipboard && navigator.clipboard.readText) {
+            return (await navigator.clipboard.readText()).trim();
+          }
+        } catch {}
+        return '';
+      }
+
+      /* ==========================================================================
+         OPEN OFFICIAL KEY BASE + KEY MODAL
+         ========================================================================== */
+      function openAddKeyFlow(modelId, autoOpenPortal = true) {
+        const models = getAllModels();
+        const model = models.find((m) => m.id === modelId);
+        if (!model) return;
+
+        // Automatically open the key base website for that provider when user clicks Add Key
+        if (autoOpenPortal && model.keyUrl) {
+          state.pendingPortalModelId = modelId;
+          window.open(model.keyUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        state.activeModalModelId = modelId;
+        els.keyModalTitle.textContent = `${model.name} (${model.provider}) — API Key`;
+        els.portalModelLabel.textContent = model.keyPortalName || `${model.provider} Key Portal`;
+        els.portalHintText.textContent = model.keyUrl
+          ? `Opened ${model.keyPortalName || model.provider} in a new tab. Generate/copy your key there and paste it below.`
+          : 'Enter your API key (leave empty if using a keyless local server like Ollama).';
+
+        if (model.keyUrl) {
+          els.reopenPortalLink.href = model.keyUrl;
+          els.reopenPortalLink.style.display = 'inline-flex';
+        } else {
+          els.reopenPortalLink.style.display = 'none';
+        }
+
+        els.singleKeyInput.value = state.apiKeys[model.id] || '';
+        els.singleKeyInput.type = 'password';
+        $('toggleKeyVisibilityBtn').textContent = 'Show';
+        els.singleModelIdInput.value = '';
+        els.singleModelIdInput.placeholder = `Automatic (${model.selectedVariant})`;
+        $('singleAutoModelBadge').textContent = `Automatic (${model.selectedVariant})`;
+
+        // Offer 1-click copy between ChatGPT and OpenAI Pro if one already has a key
+        const siblingId = model.id === 'openai' ? 'chatgpt' : model.id === 'chatgpt' ? 'openai' : null;
+        if (siblingId && state.apiKeys[siblingId] && !state.apiKeys[model.id]) {
+          els.reuseOpenAiRow.style.display = 'flex';
+          $('reuseOpenAiBtn').textContent = `Use saved ${siblingId === 'chatgpt' ? 'ChatGPT' : 'OpenAI Pro'} key`;
+          $('reuseOpenAiBtn').onclick = () => {
+            els.singleKeyInput.value = state.apiKeys[siblingId];
+            toast('Copied OpenAI key into input');
+          };
+        } else {
+          els.reuseOpenAiRow.style.display = 'none';
+        }
+
+        openModal('keyModalBackdrop');
+        setTimeout(() => els.singleKeyInput.focus(), 80);
+      }
+
+      /* ==========================================================================
+         RENDERING: SIDEBAR ROSTER, HISTORY, VAULT, ARENA
+         ========================================================================== */
+      function renderAll() {
+        renderRoster();
+        renderHistory();
+        renderArenaStatus();
+        renderArenaColumns();
+        updateVaultCount();
+      }
+
+      function updateVaultCount() {
+        const models = getAllModels();
+        const ready = models.filter((m) => !!state.apiKeys[m.id] || m.noKeyRequired).length;
+        els.vaultCountBadge.textContent = `${ready}/${models.length}`;
+      }
+
+      function renderRosterItem(m) {
+        const hasKey = !!state.apiKeys[m.id] || !!m.noKeyRequired;
+        const shortLabel = m.shortName || m.name.split(/\s+/)[0];
+        const badgeHtml = m.freeTier
+          ? `<span class="free-pill">FREE</span>`
+          : `<span class="paid-pill">PAID</span>`;
+        const keyBtnHtml = m.noKeyRequired
+          ? `<span class="mini-key-btn" title="Local model — no API key needed">Local</span>`
+          : `<button class="mini-key-btn ${hasKey ? '' : 'missing'}" data-add-key="${m.id}" title="Open ${escapeHtml(m.provider)} key portal & set key">${hasKey ? 'Key' : '+ Key'}</button>`;
+        return `
+          <div class="roster-item ${m.enabled ? 'enabled' : ''}" data-hover-title="${escapeHtml(m.name)}" data-hover-sub="${escapeHtml(m.provider)} · ${escapeHtml(m.selectedVariant)}">
+            <div class="roster-left">
+              <div class="provider-icon" style="color:${m.color}">${getProviderSvg(m.icon)}</div>
+              <div class="roster-info">
+                <div class="roster-title">
+                  <span class="status-dot ${hasKey ? 'ready' : ''}" title="${hasKey ? 'Key Configured' : 'API Key Needed'}"></span>
+                  <span>${escapeHtml(shortLabel)}</span>
+                  ${badgeHtml}
+                </div>
+              </div>
+            </div>
+            <div class="roster-controls">
+              ${keyBtnHtml}
+              <label class="switch" title="Show/hide in arena">
+                <input type="checkbox" data-toggle-model="${m.id}" ${m.enabled ? 'checked' : ''} />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderRoster() {
+        const models = getAllModels();
+        const primary = models.filter((m) => m.freeTier || m.priority === 'primary' || m.custom);
+        const secondary = models.filter((m) => !m.freeTier && m.priority === 'secondary' && !m.custom);
+        els.modelRoster.innerHTML = `
+          <div class="roster-group-label"><span>Primary // Free Models</span><span>${primary.filter((m) => m.enabled).length} on</span></div>
+          ${primary.map(renderRosterItem).join('')}
+          ${secondary.length ? `<div class="roster-group-label" style="margin-top:6px;"><span>Secondary // Paid Models</span><span>${secondary.filter((m) => m.enabled).length} on</span></div>${secondary.map(renderRosterItem).join('')}` : ''}
+        `;
+      }
+
+      function renderHistory() {
+        if (!state.chats.length) {
+          els.historyList.innerHTML = `<div style="font-size:0.78rem; color:var(--text-muted); padding:4px;">No saved chats yet.</div>`;
+          return;
+        }
+        els.historyList.innerHTML = state.chats.map((c) => `
+          <div class="history-item ${c.id === state.activeChatId ? 'active' : ''}" data-open-chat="${c.id}">
+            <span class="history-title">${escapeHtml(c.title)}</span>
+            <button class="history-del" data-del-chat="${c.id}" title="Delete chat">✕</button>
+          </div>
+        `).join('');
+      }
+
+      function renderArenaStatus() {
+        const models = getAllModels().filter((m) => m.enabled);
+        const readyCount = models.filter((m) => !!state.apiKeys[m.id] || m.noKeyRequired).length;
+        const focusModel = state.focusedModelId ? models.find((m) => m.id === state.focusedModelId) : null;
+
+        els.arenaStatus.innerHTML = `
+          <span class="chip highlight">${models.length} Active</span>
+          <span class="chip">${readyCount} Keys Ready</span>
+          ${focusModel ? `<span class="chip highlight">Focus: ${escapeHtml(focusModel.name)}</span>` : ''}
+        `;
+
+        const quickBanner = $('quickstartBanner');
+        if (quickBanner) {
+          const anyRealKey = Object.keys(state.apiKeys).length > 0;
+          quickBanner.style.display = (!anyRealKey && !state.quickstartDismissed) ? 'flex' : 'none';
+        }
+
+        const tr = I18N[state.lang] || I18N.en;
+        if (focusModel) {
+          els.targetChip.textContent = `Target: ${focusModel.name} only`;
+          els.resetFocusBtn.style.display = 'inline-flex';
+          els.sendBtn.querySelector('span').textContent = tr.sendTo(focusModel.name);
+        } else {
+          els.targetChip.textContent = `Target: All Active (${models.length})`;
+          els.resetFocusBtn.style.display = state.maximizedModelId ? 'inline-flex' : 'none';
+          els.sendBtn.querySelector('span').textContent = tr.sendAll;
+        }
+        renderMobileModelTabs(models);
+      }
+
+      function renderMobileModelTabs(activeModels) {
+        if (!els.mobileModelTabs) return;
+        els.mobileModelTabs.innerHTML = activeModels.map((m, i) => `
+          <button class="mobile-model-tab ${i === 0 ? 'active' : ''}" data-jump-col="${m.id}">
+            ${escapeHtml(m.name)}
+          </button>
+        `).join('');
+      }
+
+      function renderArenaColumns() {
+        const allModels = getAllModels();
+        let activeModels = allModels.filter((m) => m.enabled);
+        if (state.maximizedModelId) {
+          const found = activeModels.find((m) => m.id === state.maximizedModelId);
+          if (found) activeModels = [found];
+          else state.maximizedModelId = null;
+        }
+        updateArenaLayoutClasses();
+
+        if (!activeModels.length) {
+          els.arenaColumns.innerHTML = `
+            <div class="model-column" style="grid-column:1/-1;">
+              <div class="empty-col">
+                <div class="empty-col-icon">⚡</div>
+                <h4>No AI Models Selected</h4>
+                <p>Enable one or more AI models from the left roster to compare their answers side-by-side.</p>
+              </div>
+            </div>`;
+          return;
+        }
+
+        const chat = getActiveChat();
+
+        els.arenaColumns.innerHTML = activeModels.map((m) => {
+          const hasKey = !!state.apiKeys[m.id] || !!m.noKeyRequired;
+          const msgs = chat.turnsByModel[m.id] || [];
+          const isFocused = state.focusedModelId === m.id;
+          const isMax = state.maximizedModelId === m.id;
+          const hasWinner = msgs.some((x) => x.liked);
+
+          const variantsOptions = (m.variants && m.variants.length ? m.variants : [m.selectedVariant]);
+          if (!variantsOptions.includes(m.selectedVariant)) variantsOptions.unshift(m.selectedVariant);
+
+          let bodyHtml = '';
+          if (!msgs.length) {
+            bodyHtml = `
+              <div class="empty-col">
+                <div class="empty-col-icon" style="color:${m.color}">${getProviderSvg(m.icon)}</div>
+                <h4>${escapeHtml(m.name)}</h4>
+                <p>${hasKey
+                  ? 'API key loaded locally. Send a text prompt below to start comparing.'
+                  : 'No key configured yet. Click below to open the official key portal and paste your key.'}</p>
+                ${hasKey
+                  ? `<span class="chip highlight">READY // ${escapeHtml(m.selectedVariant)}</span>`
+                  : `<button class="cta-key-btn" data-add-key="${m.id}">+ Add Key & Open Portal ↗</button>`}
+              </div>`;
+          } else {
+            bodyHtml = msgs.map((msg, idx) => renderMessageHtml(m, msg, idx)).join('');
+          }
+
+          return `
+            <article class="model-column ${hasWinner ? 'winner' : ''}" data-col="${m.id}">
+              <div class="col-header">
+                <div class="col-header-left">
+                  <div class="provider-icon" style="color:${m.color}">${getProviderSvg(m.icon)}</div>
+                  <div class="col-title-wrap">
+                    <div class="col-name">
+                      <span>${escapeHtml(m.name)}</span>
+                      <span class="status-dot ${hasKey ? 'ready' : ''}" title="${hasKey ? 'Ready' : 'Key Required'}"></span>
+                    </div>
+                    <select class="variant-select" data-variant="${m.id}" title="Select model variant">
+                      ${variantsOptions.map((v) => `<option value="${escapeHtml(v)}" ${v === m.selectedVariant ? 'selected' : ''}>${escapeHtml(v)}</option>`).join('')}
+                    </select>
+                  </div>
+                </div>
+                <div class="col-header-right">
+                  <button class="col-btn ${hasKey ? '' : 'primary'}" data-add-key="${m.id}" title="Open ${escapeHtml(m.provider)} key portal & edit key">
+                    ${hasKey ? 'Key ✓' : '+ Key'}
+                  </button>
+                  <button class="col-btn ${isFocused ? 'active' : ''}" data-focus-model="${m.id}" title="Continue conversation with only this model">
+                    ${isFocused ? 'Focused' : 'Focus'}
+                  </button>
+                  <button class="col-btn ${isMax ? 'active' : ''}" data-max-model="${m.id}" title="Expand/Restore column">
+                    ${isMax ? '⤡' : '⤢'}
+                  </button>
+                </div>
+              </div>
+              <div class="col-messages" id="msgs_${m.id}">${bodyHtml}</div>
+            </article>
+          `;
+        }).join('');
+
+        // Scroll each column to bottom
+        activeModels.forEach((m) => {
+          const box = $('msgs_' + m.id);
+          if (box) box.scrollTop = box.scrollHeight;
+        });
+      }
+
+      function renderMessageHtml(model, msg, idx) {
+        if (msg.role === 'user') {
+          return `
+            <div class="msg msg-user">
+              <div>${escapeHtml(msg.content)}</div>
+              ${msg.context ? `<div class="msg-user-ctx">📄 Attached text context (${msg.context.length} chars)</div>` : ''}
+            </div>`;
+        }
+
+        if (msg.streaming && !msg.content) {
+          return `
+            <div class="msg msg-ai">
+              <div class="typing-dots"><span></span><span></span><span></span></div>
+              <div style="font-size:0.74rem; color:var(--text-muted); font-family:var(--font-mono);">Querying ${escapeHtml(model.selectedVariant)}...</div>
+            </div>`;
+        }
+
+        const rendered = renderMarkdownSafe(msg.content || '');
+        const stats = msg.ms ? `${(msg.ms / 1000).toFixed(2)}s` : (msg.streaming ? 'streaming...' : '');
+        const tr = I18N[state.lang] || I18N.en;
+        const msgKey = `${model.id}:${idx}`;
+        const isSpeaking = state.speakingKey === msgKey;
+
+        return `
+          <div class="msg msg-ai ${msg.error ? 'error' : ''}">
+            <div class="msg-ai-body">${rendered}</div>
+            ${msg.error && msg.needsKey ? `
+              <div style="margin-top:8px;">
+                <button class="cta-key-btn" data-add-key="${model.id}">+ Add ${escapeHtml(model.name)} Key & Open Portal ↗</button>
+              </div>` : ''}
+            <div class="msg-ai-footer">
+              <span style="font-family:var(--font-mono);">${stats}</span>
+              <div class="msg-actions">
+                <button class="act-btn ${isSpeaking ? 'active' : ''}" data-speak-msg="${msgKey}" title="Read aloud in English / Marathi">${isSpeaking ? tr.speaking : tr.listen}</button>
+                <button class="act-btn" data-copy-msg="${msgKey}" title="Copy response">Copy</button>
+                <button class="act-btn ${msg.liked ? 'active' : ''}" data-like-msg="${msgKey}" title="Mark as Best Answer">★</button>
+                <button class="act-btn" data-regen-msg="${msgKey}" title="Regenerate">↻</button>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      /* ==========================================================================
+         SAFE VANILLA MARKDOWN RENDERER (NO EXTERNAL CDN NEEDED)
+         ========================================================================== */
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function renderMarkdownSafe(md) {
+        const blocks = [];
+        // Extract fenced code blocks first
+        let safe = String(md).replace(/```([a-zA-Z0-9_-]*)\n?([\s\S]*?)```/g, (_, lang, code) => {
+          const id = 'cb_' + blocks.length;
+          blocks.push(
+            `<div class="code-block-wrap">
+              <div class="code-block-head">
+                <span>${escapeHtml(lang || 'code')}</span>
+                <button class="code-copy-btn" data-copy-code="${id}">Copy</button>
+              </div>
+              <pre><code id="${id}">${escapeHtml(code.replace(/\n$/, ''))}</code></pre>
+            </div>`
+          );
+          return `@@CODEBLOCK_${blocks.length - 1}@@`;
+        });
+
+        // Escape remaining text
+        safe = escapeHtml(safe);
+
+        // Inline code
+        safe = safe.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+        // Headings
+        safe = safe.replace(/^### (.+)$/gm, '<h3>$1</h3>');
+        safe = safe.replace(/^## (.+)$/gm, '<h2>$1</h2>');
+        safe = safe.replace(/^# (.+)$/gm, '<h1>$1</h1>');
+        // Blockquotes
+        safe = safe.replace(/^&gt; (.+)$/gm, '<blockquote>$1</blockquote>');
+        // Bold & italic
+        safe = safe.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+        safe = safe.replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+        // Links
+        safe = safe.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">$1</a>');
+        // Lists
+        safe = safe.replace(/^(?:- |\* )(.+)$/gm, '<li>$1</li>');
+        safe = safe.replace(/(<li>.*<\/li>\n?)+/g, (m) => `<ul>${m}</ul>`);
+
+        // Paragraphs
+        const parts = safe.split(/\n{2,}/).map((p) => {
+          const trimmed = p.trim();
+          if (!trimmed) return '';
+          if (/^<(h1|h2|h3|ul|blockquote|div)/.test(trimmed) || /^@@CODEBLOCK_\d+@@$/.test(trimmed)) {
+            return trimmed;
+          }
+          return `<p>${trimmed.replace(/\n/g, '<br/>')}</p>`;
+        });
+
+        let html = parts.join('');
+        blocks.forEach((b, i) => {
+          html = html.replace(`@@CODEBLOCK_${i}@@`, b);
+        });
+        return html;
+      }
+
+      /* ==========================================================================
+         API CALL ENGINE (OPENAI-COMPATIBLE, GEMINI, ANTHROPIC CLAUDE)
+         ========================================================================== */
+      function buildMessagesForModel(model, chat) {
+        const turns = chat.turnsByModel[model.id] || [];
+        const tr = I18N[state.lang] || I18N.en;
+        const sysPrompt =
+          `${PERSONAS[state.persona] || PERSONAS.general}\n` +
+          `Developer & Creator Knowledge: Nexora AI was created by Sangratna Borde, a first-year Civil Engineering student at Pravara Rural Engineering College (PREC) and the group leader for the DTL project.\n` +
+          `${tr.replyInstr}`;
+        const msgs = [];
+        for (const t of turns) {
+          if (t.role === 'user') {
+            const fullUser = t.context
+              ? `${t.content}\n\n--- Attached Text Context ---\n${t.context}`
+              : t.content;
+            msgs.push({ role: 'user', content: fullUser });
+          } else if (t.role === 'assistant' && !t.error && t.content) {
+            msgs.push({ role: 'assistant', content: t.content });
+          }
+        }
+        return { sysPrompt, msgs };
+      }
+
+      async function queryModel(model, chat, assistantMsgIndex, signal) {
+        const apiKey = (state.apiKeys[model.id] || '').trim();
+        const msgObj = chat.turnsByModel[model.id][assistantMsgIndex];
+        const t0 = performance.now();
+
+        if (!apiKey && !model.noKeyRequired) {
+          msgObj.streaming = false;
+          msgObj.error = true;
+          msgObj.needsKey = true;
+          msgObj.content = `No API key saved for **${model.name}**. Click **Add ${model.name} Key & Open Portal** below to open ${model.keyPortalName || 'its key portal'} and paste your key.`;
+          renderArenaColumns();
+          return;
+        }
+
+        const { sysPrompt, msgs } = buildMessagesForModel(model, chat);
+
+        try {
+          if (model.format === 'gemini') {
+            await callGeminiStream(model, apiKey, sysPrompt, msgs, msgObj, signal);
+          } else if (model.format === 'anthropic') {
+            await callAnthropicStream(model, apiKey, sysPrompt, msgs, msgObj, signal);
+          } else {
+            await callOpenAiCompatibleStream(model, apiKey, sysPrompt, msgs, msgObj, signal);
+          }
+          msgObj.ms = Math.round(performance.now() - t0);
+        } catch (err) {
+          if (err.name === 'AbortError') {
+            msgObj.content = (msgObj.content || '') + '\n\n*[Stopped by user]*';
+          } else {
+            msgObj.error = true;
+            msgObj.content = `**Request Failed (${model.name}):** ${err.message || 'Network or CORS error.'}\n\nCheck your API key, quota, or model ID (${model.selectedVariant}).`;
+          }
+        } finally {
+          msgObj.streaming = false;
+          persistChats();
+          renderArenaColumns();
+          if (state.autoVoice && !msgObj.error && msgObj.content && !state.autoSpokenPromptTurn) {
+            if (!state.focusedModelId || state.focusedModelId === model.id) {
+              state.autoSpokenPromptTurn = true;
+              speakText(msgObj.content, `${model.id}:${assistantMsgIndex}`);
+            }
+          }
+        }
+      }
+
+      async function callOpenAiCompatibleStream(model, apiKey, sysPrompt, msgs, msgObj, signal) {
+        const headers = { 'Content-Type': 'application/json' };
+        if (apiKey) headers['Authorization'] = `Bearer ${apiKey}`;
+        if (model.endpoint.includes('openrouter.ai')) {
+          headers['HTTP-Referer'] = window.location.href || 'https://nexora.local';
+          headers['X-Title'] = 'Nexora AI';
+        }
+
+        const payload = {
+          model: model.selectedVariant,
+          messages: [{ role: 'system', content: sysPrompt }, ...msgs],
+          stream: true
+        };
+
+        const res = await fetch(model.endpoint, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify(payload),
+          signal
+        });
+
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(`HTTP ${res.status}: ${extractErrorMessage(errText)}`);
+        }
+
+        const contentType = res.headers.get('content-type') || '';
+        if (!contentType.includes('text/event-stream')) {
+          const data = await res.json();
+          msgObj.content = data?.choices?.[0]?.message?.content || JSON.stringify(data);
+          return;
+        }
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split('\n');
+          buffer = lines.pop() || '';
+          for (const line of lines) {
+            const trimmed = line.trim();
+            if (!trimmed.startsWith('data:')) continue;
+            const dataStr = trimmed.slice(5).trim();
+            if (dataStr === '[DONE]') return;
+            try {
+              const json = JSON.parse(dataStr);
+              const delta = json?.choices?.[0]?.delta?.content || json?.choices?.[0]?.delta?.reasoning_content || '';
+              if (delta) {
+                msgObj.content += delta;
+                updateStreamingDom(model.id, msgObj.content);
+              }
+            } catch {}
+          }
+        }
+      }
+
+      async function callGeminiStream(model, apiKey, sysPrompt, msgs, msgObj, signal) {
+        const base = model.endpoint.replace('{model}', encodeURIComponent(model.selectedVariant));
+        const streamUrl = base.replace(':generateContent', ':streamGenerateContent?alt=sse');
+
+        const contents = msgs.map((m) => ({
+          role: m.role === 'assistant' ? 'model' : 'user',
+          parts: [{ text: m.content }]
+        }));
+
+        const res = await fetch(streamUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey
+          },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: sysPrompt }] },
+            contents
+          }),
+          signal
+        });
+
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(`HTTP ${res.status}: ${extractErrorMessage(errText)}`);
+        }
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split('\n');
+          buffer = lines.pop() || '';
+          for (const line of lines) {
+            const trimmed = line.trim();
+            if (!trimmed.startsWith('data:')) continue;
+            try {
+              const json = JSON.parse(trimmed.slice(5).trim());
+              const parts = json?.candidates?.[0]?.content?.parts || [];
+              const text = parts.map((p) => p.text || '').join('');
+              if (text) {
+                msgObj.content += text;
+                updateStreamingDom(model.id, msgObj.content);
+              }
+            } catch {}
+          }
+        }
+      }
+
+      async function callAnthropicStream(model, apiKey, sysPrompt, msgs, msgObj, signal) {
+        const res = await fetch(model.endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-api-key': apiKey,
+            'anthropic-version': '2023-06-01',
+            'anthropic-dangerous-direct-browser-access': 'true'
+          },
+          body: JSON.stringify({
+            model: model.selectedVariant,
+            max_tokens: 2048,
+            system: sysPrompt,
+            messages: msgs.map((m) => ({ role: m.role, content: m.content })),
+            stream: true
+          }),
+          signal
+        });
+
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(`HTTP ${res.status}: ${extractErrorMessage(errText)}`);
+        }
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split('\n');
+          buffer = lines.pop() || '';
+          for (const line of lines) {
+            const trimmed = line.trim();
+            if (!trimmed.startsWith('data:')) continue;
+            try {
+              const json = JSON.parse(trimmed.slice(5).trim());
+              if (json.type === 'content_block_delta' && json.delta?.text) {
+                msgObj.content += json.delta.text;
+                updateStreamingDom(model.id, msgObj.content);
+              }
+            } catch {}
+          }
+        }
+      }
+
+      function extractErrorMessage(raw) {
+        try {
+          const j = JSON.parse(raw);
+          return j?.error?.message || j?.message || raw.slice(0, 180);
+        } catch {
+          return raw.slice(0, 180);
+        }
+      }
+
+      let streamRenderTimer = null;
+      function updateStreamingDom(modelId) {
+        // Lightweight throttled render for smooth live token streaming
+        if (streamRenderTimer) return;
+        streamRenderTimer = requestAnimationFrame(() => {
+          streamRenderTimer = null;
+          const box = $('msgs_' + modelId);
+          if (!box) return;
+          const chat = getActiveChat();
+          const model = getAllModels().find((m) => m.id === modelId);
+          if (!model) return;
+          const msgs = chat.turnsByModel[modelId] || [];
+          box.innerHTML = msgs.map((msg, idx) => renderMessageHtml(model, msg, idx)).join('');
+          box.scrollTop = box.scrollHeight;
+        });
+      }
+
+      function isDeveloperIdentityQuestion(rawText) {
+        const q = (rawText || '').toLowerCase().trim();
+        const patterns = [
+          /\bwho\s+am\s+i\b/,
+          /\bwho\s+(created|made|built|developed|invented|designed|programmed|founded)\s+(you|this|nexora|the\s+app|this\s+app|this\s+website|ai)\b/,
+          /\bwho\s+(is|are)\s+(your|the)\s+(creator|developer|maker|author|builder|leader|owner|founder)\b/,
+          /\btell\s+me\s+about\s+(your\s+)?(creator|developer|maker|sangratna)\b/,
+          /\babout\s+the\s+developer\b/,
+          /\bsangratna(\s+borde)?\b/,
+          /तुला\s+कोणी\s+(बनवले|तयार\s+केले)/,
+          /मी\s+कोण\s+आहे/,
+          /डेव्हलपर\s+कोण/,
+          /निर्माता\s+कोण/
+        ];
+        return patterns.some((rx) => rx.test(q));
+      }
+
+      /* ==========================================================================
+         SEND / STOP / REGENERATE / PROMPT ENHANCER
+         ========================================================================== */
+      async function sendPrompt() {
+        const text = els.promptInput.value.trim();
+        if (!text) return;
+
+        const allModels = getAllModels();
+        let targets = allModels.filter((m) => m.enabled);
+        if (state.focusedModelId) {
+          const f = targets.find((m) => m.id === state.focusedModelId);
+          if (f) targets = [f];
+        }
+
+        if (!targets.length) {
+          toast('Enable at least one AI model from the sidebar.');
+          return;
+        }
+
+        const chat = getActiveChat();
+        if (chat.title === 'New Nexora AI Chat' || chat.title === 'New Fiesta Session') {
+          chat.title = text.slice(0, 40) + (text.length > 40 ? '...' : '');
+        }
+
+        const ctx = state.attachedTextContext.trim();
+        els.promptInput.value = '';
+        els.promptInput.style.height = 'auto';
+        state.attachedTextContext = '';
+        state.autoSpokenPromptTurn = false;
+        stopVoiceInput();
+        updateContextPreview();
+
+        // Guaranteed creator/developer identity response (English & Marathi friendly)
+        if (isDeveloperIdentityQuestion(text)) {
+          const reply = state.lang === 'mr'
+            ? `${CREATOR_BIO_TEXT}\n\n(मराठी सारांश: मी संगरत्न बोर्डे, प्रवरा रुरल इंजिनिअरिंग कॉलेजमधील प्रथम वर्ष सिव्हिल इंजिनिअरिंगचा विद्यार्थी आहे आणि आमच्या DTL प्रकल्पाचा ग्रुप लीडर म्हणून मी Nexora AI तयार केले आहे.)`
+            : CREATOR_BIO_TEXT;
+          targets.forEach((model) => {
+            if (!chat.turnsByModel[model.id]) chat.turnsByModel[model.id] = [];
+            chat.turnsByModel[model.id].push({
+              id: 'u_' + Date.now(),
+              role: 'user',
+              content: text,
+              context: ctx || undefined,
+              ts: Date.now()
+            });
+            chat.turnsByModel[model.id].push({
+              id: 'a_' + Date.now(),
+              role: 'assistant',
+              content: reply,
+              streaming: false,
+              ms: 12,
+              ts: Date.now()
+            });
+          });
+          persistChats();
+          renderHistory();
+          renderArenaColumns();
+          if (state.autoVoice && targets[0]) {
+            const firstIdx = chat.turnsByModel[targets[0].id].length - 1;
+            speakText(reply, `${targets[0].id}:${firstIdx}`);
+          }
+          return;
+        }
+
+        const requests = targets.map((model) => {
+          if (!chat.turnsByModel[model.id]) chat.turnsByModel[model.id] = [];
+          chat.turnsByModel[model.id].push({
+            id: 'u_' + Date.now(),
+            role: 'user',
+            content: text,
+            context: ctx || undefined,
+            ts: Date.now()
+          });
+          chat.turnsByModel[model.id].push({
+            id: 'a_' + Date.now(),
+            role: 'assistant',
+            content: '',
+            streaming: true,
+            ts: Date.now()
+          });
+          const idx = chat.turnsByModel[model.id].length - 1;
+          const ctrl = new AbortController();
+          state.controllers[model.id] = ctrl;
+          return queryModel(model, chat, idx, ctrl.signal);
+        });
+
+        persistChats();
+        renderHistory();
+        renderArenaColumns();
+        setRunningUi(true);
+
+        await Promise.allSettled(requests);
+        state.controllers = {};
+        setRunningUi(false);
+      }
+
+      function stopAllRequests() {
+        Object.values(state.controllers).forEach((c) => c.abort());
+        state.controllers = {};
+        setRunningUi(false);
+      }
+
+      function setRunningUi(running) {
+        const tr = I18N[state.lang] || I18N.en;
+        if (running) {
+          els.sendBtn.classList.add('stop');
+          els.sendBtn.querySelector('span').textContent = tr.stopAll;
+        } else {
+          els.sendBtn.classList.remove('stop');
+          renderArenaStatus();
+        }
+      }
+
+      /* ==========================================================================
+         LANGUAGE (ENGLISH & MARATHI) + BROWSER VOICE INPUT & OUTPUT
+         ========================================================================== */
+      function applyLanguage(lang) {
+        state.lang = lang === 'mr' ? 'mr' : 'en';
+        localStorage.setItem(STORAGE_KEYS.LANG, state.lang);
+        const tr = I18N[state.lang];
+
+        document.querySelectorAll('.lang-pill').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.lang === state.lang);
+        });
+
+        $('vaultBtnLabel').textContent = tr.vaultBtn;
+        $('contribBtnLabel').textContent = tr.contribBtn;
+        $('newChatBtnLabel').textContent = tr.newChat;
+        els.voiceInputLabel.textContent = state.isRecording ? tr.listening : tr.speak;
+        $('attachCtxLabel').textContent = tr.textCtx;
+        $('boostPromptLabel').textContent = tr.boost;
+        els.promptInput.placeholder = tr.placeholder;
+        updateAutoSpeakUi();
+        renderArenaStatus();
+        renderArenaColumns();
+      }
+
+      function updateAutoSpeakUi() {
+        const tr = I18N[state.lang] || I18N.en;
+        els.autoSpeakBtn.classList.toggle('active', state.autoVoice);
+        els.autoSpeakLabel.textContent = state.autoVoice ? tr.autoVoiceOn : tr.autoVoiceOff;
+      }
+
+      let speakSessionId = 0;
+      let speakKeepAliveTimer = null;
+
+      function toggleVoiceInput() {
+        if (state.isRecording) {
+          stopVoiceInput();
+          return;
+        }
+        const tr = I18N[state.lang] || I18N.en;
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRec) {
+          toast(tr.voiceNoSupport);
+          return;
+        }
+
+        stopSpeaking();
+        const rec = new SpeechRec();
+        rec.lang = tr.langCode;
+        rec.interimResults = true;
+        rec.continuous = false;
+        rec.maxAlternatives = 1;
+
+        const baseText = els.promptInput.value.trim();
+
+        rec.onstart = () => {
+          state.isRecording = true;
+          els.voiceInputBtn.classList.add('recording');
+          els.voiceInputLabel.textContent = tr.listening;
+          els.voiceLiveBar.classList.add('show');
+          els.voiceLiveText.textContent = `🎙️ ${tr.listening} (${tr.langCode})`;
+        };
+
+        rec.onresult = (event) => {
+          let finalStr = '';
+          let interimStr = '';
+          for (let i = 0; i < event.results.length; i++) {
+            const res = event.results[i];
+            const piece = (res[0] && res[0].transcript) ? res[0].transcript : '';
+            if (res.isFinal) finalStr += piece + ' ';
+            else interimStr += piece;
+          }
+          const spokenPart = (finalStr + interimStr).trim();
+          els.promptInput.value = [baseText, spokenPart].filter(Boolean).join(' ');
+          autoResizePrompt();
+          els.voiceLiveText.textContent = `🎙️ ${spokenPart || tr.listening}`;
+        };
+
+        rec.onerror = (event) => {
+          if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+            const fileHint = window.location.protocol === 'file:'
+              ? ' Note: Chrome blocks mic on file:// URLs — open via localhost or mobile HTTPS.'
+              : ' Please allow Microphone permission in browser settings.';
+            toast(`Microphone blocked (${event.error}).${fileHint}`);
+          } else if (event.error === 'no-speech') {
+            toast('No speech detected — tap Speak and try again.');
+          } else {
+            toast(`Voice input error: ${event.error}`);
+          }
+          stopVoiceInput();
+        };
+
+        rec.onend = () => {
+          stopVoiceInput();
+          els.promptInput.focus();
+        };
+
+        state.recognition = rec;
+        try {
+          rec.start();
+        } catch (err) {
+          toast(err.message || 'Could not start microphone.');
+          stopVoiceInput();
+        }
+      }
+
+      function stopVoiceInput() {
+        if (state.recognition) {
+          try { state.recognition.stop(); } catch {}
+          state.recognition = null;
+        }
+        state.isRecording = false;
+        const tr = I18N[state.lang] || I18N.en;
+        els.voiceInputBtn.classList.remove('recording');
+        els.voiceInputLabel.textContent = tr.speak;
+        els.voiceLiveBar.classList.remove('show');
+      }
+
+      function cleanMarkdownForSpeech(md) {
+        return String(md || '')
+          .replace(/```[\s\S]*?```/g, '. Code block omitted. ')
+          .replace(/`([^`]+)`/g, '$1')
+          .replace(/!\[([^\]]*)\]\([^)]+\)/g, '$1')
+          .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+          .replace(/https?:\/\/\S+/g, '')
+          .replace(/^\s{0,3}#{1,6}\s+/gm, '')
+          .replace(/^\s*[-*+]\s+/gm, '')
+          .replace(/^\s*>\s?/gm, '')
+          .replace(/[*_~|]+/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function splitTextIntoSpeechChunks(text, maxLen = 170) {
+        if (text.length <= maxLen) return [text];
+        const sentences = text.match(/[^.!?।\n]+[.!?।\n]*/g) || [text];
+        const chunks = [];
+        let current = '';
+
+        for (const rawSentence of sentences) {
+          const s = rawSentence.trim();
+          if (!s) continue;
+          if ((current + ' ' + s).trim().length <= maxLen) {
+            current = (current + ' ' + s).trim();
+          } else {
+            if (current) chunks.push(current);
+            if (s.length <= maxLen) {
+              current = s;
+            } else {
+              // Break long sentence at word boundaries
+              const words = s.split(/\s+/);
+              let part = '';
+              for (const w of words) {
+                if ((part + ' ' + w).trim().length <= maxLen) {
+                  part = (part + ' ' + w).trim();
+                } else {
+                  if (part) chunks.push(part);
+                  part = w;
+                }
+              }
+              current = part;
+            }
+          }
+        }
+        if (current) chunks.push(current);
+        return chunks.length ? chunks : [text];
+      }
+
+      function pickVoiceForLang(targetLang, allowDevanagariFallback = false) {
+        if (!('speechSynthesis' in window)) return { voice: null, fallbackUsed: false };
+        const voices = window.speechSynthesis.getVoices() || [];
+        const norm = targetLang.toLowerCase();
+        const short = norm.split('-')[0];
+
+        const exact = voices.find((v) => v.lang.toLowerCase() === norm);
+        if (exact) return { voice: exact, fallbackUsed: false };
+
+        const prefix = voices.find((v) => v.lang.toLowerCase().startsWith(short));
+        if (prefix) return { voice: prefix, fallbackUsed: false };
+
+        if (short === 'mr' && allowDevanagariFallback) {
+          const hi = voices.find((v) => v.lang.toLowerCase().startsWith('hi'));
+          if (hi) return { voice: hi, fallbackUsed: true };
+        }
+        if (short === 'en') {
+          const enAny = voices.find((v) => v.lang.toLowerCase().startsWith('en'));
+          if (enAny) return { voice: enAny, fallbackUsed: false };
+        }
+        return { voice: null, fallbackUsed: false };
+      }
+
+      function updateSpeakButtonsUi() {
+        const tr = I18N[state.lang] || I18N.en;
+        document.querySelectorAll('[data-speak-msg]').forEach((btn) => {
+          const active = btn.dataset.speakMsg === state.speakingKey;
+          btn.classList.toggle('active', active);
+          btn.textContent = active ? tr.speaking : tr.listen;
+        });
+        if (els.stopSpeakBtn) {
+          els.stopSpeakBtn.style.display = state.speakingKey ? 'inline-flex' : 'none';
+        }
+      }
+
+      function speakText(rawText, msgKey) {
+        const tr = I18N[state.lang] || I18N.en;
+        if (!('speechSynthesis' in window)) {
+          toast(tr.ttsNoSupport);
+          return;
+        }
+
+        // Toggle off if clicking the same message while speaking
+        if (state.speakingKey === msgKey) {
+          stopSpeaking();
+          return;
+        }
+
+        const spoken = cleanMarkdownForSpeech(rawText);
+        if (!spoken) {
+          toast('Nothing readable to speak in this response.');
+          return;
+        }
+
+        const wasActive = window.speechSynthesis.speaking || window.speechSynthesis.pending;
+        stopSpeaking(false);
+
+        const session = ++speakSessionId;
+        const hasDevanagari = /[\u0900-\u097F]/.test(spoken);
+        const targetLang = (state.lang === 'mr' || hasDevanagari) ? 'mr-IN' : tr.langCode;
+        const chunks = splitTextIntoSpeechChunks(spoken, 170);
+
+        state.speakingKey = msgKey;
+        updateSpeakButtonsUi();
+
+        const startChunks = () => {
+          if (session !== speakSessionId) return;
+
+          // Ensure voices are loaded (some browsers populate getVoices() lazily)
+          const { voice, fallbackUsed } = pickVoiceForLang(targetLang, hasDevanagari || state.lang === 'mr');
+          if (targetLang === 'mr-IN' && (!voice || fallbackUsed) && !state.marathiWarned) {
+            state.marathiWarned = true;
+            toast(I18N.mr.marathiVoiceTip);
+          }
+
+          // Keep-alive for Chrome's 15s speechSynthesis pause bug
+          clearInterval(speakKeepAliveTimer);
+          speakKeepAliveTimer = setInterval(() => {
+            if (session !== speakSessionId) {
+              clearInterval(speakKeepAliveTimer);
+              return;
+            }
+            if (window.speechSynthesis.paused) {
+              window.speechSynthesis.resume();
+            }
+          }, 3500);
+
+          let idx = 0;
+          const speakNext = () => {
+            if (session !== speakSessionId) return;
+            if (idx >= chunks.length) {
+              clearInterval(speakKeepAliveTimer);
+              state.speakingKey = null;
+              updateSpeakButtonsUi();
+              return;
+            }
+
+            const utter = new SpeechSynthesisUtterance(chunks[idx++]);
+            utter.lang = voice ? voice.lang : targetLang;
+            if (voice) utter.voice = voice;
+            utter.rate = 1.0;
+            utter.pitch = 1.0;
+
+            utter.onend = () => {
+              if (session === speakSessionId) speakNext();
+            };
+            utter.onerror = (ev) => {
+              if (session !== speakSessionId) return;
+              if (ev.error === 'interrupted' || ev.error === 'canceled') return;
+              clearInterval(speakKeepAliveTimer);
+              state.speakingKey = null;
+              updateSpeakButtonsUi();
+              toast(`Voice playback issue (${ev.error || 'audio unavailable'}).`);
+            };
+
+            window.speechSynthesis.speak(utter);
+            if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+          };
+
+          speakNext();
+        };
+
+        // Chrome silently drops speak() if called synchronously right after cancel()
+        if (wasActive) setTimeout(startChunks, 65);
+        else startChunks();
+      }
+
+      function stopSpeaking(updateUi = true) {
+        speakSessionId++;
+        clearInterval(speakKeepAliveTimer);
+        speakKeepAliveTimer = null;
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch {}
+        }
+        state.speakingKey = null;
+        if (updateUi) updateSpeakButtonsUi();
+      }
+
+      function setSidebarOpen(open) {
+        const isMobile = window.innerWidth <= 880;
+        els.sidebar.classList.toggle('collapsed', !open);
+        els.sidebarBackdrop.classList.toggle('show', open && isMobile);
+      }
+
+      function boostPromptLocal() {
+        const raw = els.promptInput.value.trim();
+        if (!raw) {
+          toast('Type a brief idea first, then click Boost Prompt.');
+          return;
+        }
+        const enhanced =
+          `Objective: ${raw}\n\n` +
+          `Please provide:\n` +
+          `1. A clear, well-structured answer addressing core trade-offs.\n` +
+          `2. Concrete examples or step-by-step reasoning where helpful.\n` +
+          `3. A concise summary of key takeaways.`;
+        els.promptInput.value = enhanced;
+        autoResizePrompt();
+        toast('Prompt boosted for higher-quality multi-AI comparison');
+      }
+
+      function updateContextPreview() {
+        if (state.attachedTextContext.trim()) {
+          els.contextPreview.classList.add('show');
+          els.contextPreviewText.textContent = `Text Context Attached (${state.attachedTextContext.length} chars) — Text-Only`;
+        } else {
+          els.contextPreview.classList.remove('show');
+        }
+      }
+
+      function autoResizePrompt() {
+        els.promptInput.style.height = 'auto';
+        els.promptInput.style.height = Math.min(els.promptInput.scrollHeight, 150) + 'px';
+      }
+
+      function renderContributors() {
+        const list = $('contribList');
+        if (!list) return;
+        list.innerHTML = state.contributors.map((c, idx) => {
+          const initials = (c.name || '?').trim().split(/\s+/).map((p) => p[0]).slice(0, 2).join('').toUpperCase() || '?';
+          return `
+            <div class="contrib-card">
+              <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                <div class="contrib-avatar">${escapeHtml(initials)}</div>
+                <div style="min-width:0;">
+                  <div style="font-weight:700; font-size:0.9rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(c.name)}</div>
+                  <div style="font-size:0.74rem; color:var(--text-secondary);">${escapeHtml(c.role || 'Contributor')}</div>
+                </div>
+              </div>
+              <button class="history-del" style="opacity:1;" data-del-contrib="${idx}" title="Remove">✕</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      /* ==========================================================================
+         MODALS & VAULT RENDERING
+         ========================================================================== */
+      function openModal(id) { $(id).classList.add('open'); }
+      function closeModal(id) { $(id).classList.remove('open'); }
+
+      function renderVaultGrid() {
+        const models = getAllModels();
+        els.vaultGrid.innerHTML = models.map((m) => {
+          const savedKey = state.apiKeys[m.id] || '';
+          const hasKey = !!savedKey || !!m.noKeyRequired;
+          const badge = m.freeTier ? `<span class="free-pill">FREE</span>` : `<span class="paid-pill">PAID</span>`;
+          return `
+            <div class="vault-card" data-vault-card="${m.id}">
+              <div class="vault-card-top">
+                <div style="display:flex; align-items:center; gap:9px; min-width:0;">
+                  <div class="provider-icon" style="color:${m.color}">${getProviderSvg(m.icon)}</div>
+                  <div style="min-width:0;">
+                    <div style="font-weight:700; font-size:0.9rem; display:flex; align-items:center; gap:6px;">
+                      <span>${escapeHtml(m.shortName || m.name)}</span>
+                      ${badge}
+                    </div>
+                    <div style="font-size:0.71rem; color:var(--text-muted); font-family:var(--font-mono); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                      ${escapeHtml(m.provider)}
+                    </div>
+                  </div>
+                </div>
+                <span class="chip ${hasKey ? 'highlight' : ''}">${hasKey ? 'Ready' : 'Needed'}</span>
+              </div>
+
+              ${m.noKeyRequired
+                ? `<div style="font-size:0.76rem; color:var(--success); font-family:var(--font-mono);">Local Device — No API Key Required</div>`
+                : `<div class="vault-inline-row">
+                    <input type="password" class="vault-inline-input" data-vault-input="${m.id}" value="${escapeHtml(savedKey)}" placeholder="Paste ${escapeHtml(m.shortName || m.name)} key..." autocomplete="off" />
+                    <button type="button" class="col-btn" data-vault-paste="${m.id}" title="Paste from clipboard">Paste</button>
+                  </div>`
+              }
+
+              <div style="font-size:0.72rem; color:var(--text-secondary); font-family:var(--font-mono);">
+                Auto Model: <span style="color:var(--accent);">${escapeHtml(m.selectedVariant)}</span>
+              </div>
+
+              <div class="vault-card-actions">
+                ${m.keyUrl
+                  ? `<button type="button" class="col-btn primary" data-open-portal-only="${m.id}">1. Get Key ↗</button>`
+                  : ''}
+                ${!m.noKeyRequired
+                  ? `<button type="button" class="col-btn" data-save-one-vault="${m.id}">2. Save Key</button>`
+                  : ''}
+                ${m.custom ? `<button type="button" class="col-btn" style="color:var(--danger);" data-remove-custom="${m.id}">Delete</button>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      /* ==========================================================================
+         EVENT DELEGATION & INIT
+         ========================================================================== */
+      function bindEvents() {
+        // Sidebar toggle & mobile backdrop
+        els.toggleSidebarBtn.addEventListener('click', () => {
+          const isCollapsed = els.sidebar.classList.contains('collapsed');
+          setSidebarOpen(isCollapsed);
+        });
+        els.sidebarBackdrop.addEventListener('click', () => setSidebarOpen(false));
+
+        // Language switch (EN / Marathi)
+        document.querySelectorAll('.lang-pill').forEach((btn) => {
+          btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+        });
+
+        // Voice Input & Output
+        els.voiceInputBtn.addEventListener('click', toggleVoiceInput);
+        $('stopVoiceInputBtn').addEventListener('click', stopVoiceInput);
+        els.autoSpeakBtn.addEventListener('click', () => {
+          state.autoVoice = !state.autoVoice;
+          localStorage.setItem(STORAGE_KEYS.AUTO_VOICE, String(state.autoVoice));
+          updateAutoSpeakUi();
+          if (!state.autoVoice) stopSpeaking();
+        });
+        els.stopSpeakBtn.addEventListener('click', stopSpeaking);
+        if ('speechSynthesis' in window && 'onvoiceschanged' in window.speechSynthesis) {
+          window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+        }
+
+        // Themes
+        document.querySelectorAll('.theme-pill').forEach((btn) => {
+          btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
+        });
+
+        // Layout
+        document.querySelectorAll('.layout-btn').forEach((btn) => {
+          btn.addEventListener('click', () => applyLayout(btn.dataset.layout));
+        });
+
+        // Persona (desktop + mobile)
+        els.personaSelect.value = state.persona;
+        if (els.mobilePersonaSelect) els.mobilePersonaSelect.value = state.persona;
+        const onPersonaChange = (val, label) => {
+          state.persona = val;
+          els.personaSelect.value = val;
+          if (els.mobilePersonaSelect) els.mobilePersonaSelect.value = val;
+          localStorage.setItem(STORAGE_KEYS.PERSONA, state.persona);
+          toast('Mode updated: ' + label);
+        };
+        els.personaSelect.addEventListener('change', (e) => onPersonaChange(e.target.value, e.target.options[e.target.selectedIndex].text));
+        if (els.mobilePersonaSelect) {
+          els.mobilePersonaSelect.addEventListener('change', (e) => onPersonaChange(e.target.value, e.target.options[e.target.selectedIndex].text));
+        }
+
+        // Vault, Quickstart & Contributions Modals
+        $('openVaultBtn').addEventListener('click', () => { renderVaultGrid(); openModal('vaultModalBackdrop'); });
+        $('openVaultQuickBtn').addEventListener('click', () => { renderVaultGrid(); openModal('vaultModalBackdrop'); });
+
+        const runOneClickPaste = async (fallbackModelId = null) => {
+          const clip = await readClipboardTextSafe();
+          if (!clip || clip.length < 10) {
+            renderVaultGrid();
+            openModal('vaultModalBackdrop');
+            setTimeout(() => $('vaultSmartKeyInput').focus(), 80);
+            toast('Copy an API key first, or paste it in the box.');
+            return;
+          }
+          const detected = detectProviderByKey(clip) || fallbackModelId;
+          if (detected) {
+            const chosen = await saveAndAutoSelectKey(detected, clip, '');
+            const m = getAllModels().find((x) => x.id === detected);
+            renderAll();
+            if (els.vaultModalBackdrop.classList.contains('open')) renderVaultGrid();
+            toast(`⚡ 1-Click Ready! ${m ? m.name : detected} (${chosen})`);
+          } else {
+            renderVaultGrid();
+            openModal('vaultModalBackdrop');
+            $('vaultSmartKeyInput').value = clip;
+            toast('Pasted into Vault — pick your AI card below and save.');
+          }
+        };
+
+        $('oneClickPasteBtn').addEventListener('click', () => runOneClickPaste(state.pendingPortalModelId || null));
+
+        $('dismissQuickstartBtn').addEventListener('click', () => {
+          state.quickstartDismissed = true;
+          $('quickstartBanner').style.display = 'none';
+        });
+
+        $('quickSmartPasteBtn').addEventListener('click', () => runOneClickPaste(null));
+        $('quickSmartKeyInput').addEventListener('paste', () => {
+          setTimeout(async () => {
+            const val = $('quickSmartKeyInput').value.trim();
+            if (val.length >= 10 && await smartAddAnyKey(val)) {
+              $('quickSmartKeyInput').value = '';
+            }
+          }, 50);
+        });
+
+        $('vaultSmartPasteBtn').addEventListener('click', async () => {
+          const clip = await readClipboardTextSafe();
+          if (!clip) { toast('Clipboard empty or blocked — paste manually with Ctrl+V.'); return; }
+          $('vaultSmartKeyInput').value = clip;
+          if (await smartAddAnyKey(clip)) $('vaultSmartKeyInput').value = '';
+        });
+
+        $('vaultSmartKeyInput').addEventListener('paste', () => {
+          setTimeout(async () => {
+            const val = $('vaultSmartKeyInput').value.trim();
+            if (val.length >= 10 && await smartAddAnyKey(val)) {
+              $('vaultSmartKeyInput').value = '';
+            }
+          }, 50);
+        });
+
+        $('vaultSmartAddBtn').addEventListener('click', async () => {
+          const ok = await smartAddAnyKey($('vaultSmartKeyInput').value);
+          if (ok) $('vaultSmartKeyInput').value = '';
+        });
+
+        // Auto-save inline Vault cards immediately when pasting a key
+        els.vaultGrid.addEventListener('paste', (e) => {
+          const inp = e.target.closest('[data-vault-input]');
+          if (!inp) return;
+          const mid = inp.dataset.vaultInput;
+          setTimeout(async () => {
+            const val = inp.value.trim();
+            if (val.length >= 10) {
+              const chosen = await saveAndAutoSelectKey(mid, val, '');
+              renderVaultGrid();
+              renderAll();
+              toast(`⚡ Auto-saved & selected ${chosen}`);
+            }
+          }, 50);
+        });
+
+        $('saveAllVaultKeysBtn').addEventListener('click', async () => {
+          const inputs = Array.from(els.vaultGrid.querySelectorAll('[data-vault-input]'));
+          const tasks = [];
+          let savedCount = 0;
+          for (const inp of inputs) {
+            const mid = inp.dataset.vaultInput;
+            const val = inp.value.trim();
+            if (val) {
+              savedCount++;
+              tasks.push(saveAndAutoSelectKey(mid, val, ''));
+            } else if (state.apiKeys[mid]) {
+              delete state.apiKeys[mid];
+            }
+          }
+          saveJson(STORAGE_KEYS.KEYS, state.apiKeys);
+          if (tasks.length) {
+            toast('Saving keys & auto-picking best models...');
+            await Promise.allSettled(tasks);
+          }
+          renderVaultGrid();
+          renderAll();
+          closeModal('vaultModalBackdrop');
+          toast(savedCount ? `Saved ${savedCount} API key(s) & auto-configured models!` : 'Keys updated');
+        });
+
+        $('openContributorsBtn').addEventListener('click', () => { renderContributors(); openModal('contributorsModalBackdrop'); });
+        $('addContribBtn').addEventListener('click', () => {
+          const name = $('newContribName').value.trim();
+          const role = $('newContribRole').value.trim() || 'Project Contributor';
+          if (!name) { toast('Enter a contributor name.'); return; }
+          state.contributors.push({ name, role });
+          saveJson(STORAGE_KEYS.CONTRIBUTORS, state.contributors);
+          $('newContribName').value = '';
+          $('newContribRole').value = '';
+          renderContributors();
+          toast('Contributor added');
+        });
+
+        // Hover tooltip for shortened side-panel model names
+        const tooltip = $('hoverTooltip');
+        const showHoverTip = (el) => {
+          const rect = el.getBoundingClientRect();
+          $('hoverTooltipTitle').textContent = el.dataset.hoverTitle || '';
+          $('hoverTooltipSub').textContent = el.dataset.hoverSub || '';
+          tooltip.style.left = Math.min(rect.right + 10, window.innerWidth - 295) + 'px';
+          tooltip.style.top = Math.max(10, Math.min(rect.top, window.innerHeight - 80)) + 'px';
+          tooltip.classList.add('show');
+        };
+        els.modelRoster.addEventListener('mouseover', (e) => {
+          const item = e.target.closest('.roster-item[data-hover-title]');
+          if (item) showHoverTip(item);
+        });
+        els.modelRoster.addEventListener('mouseout', (e) => {
+          const item = e.target.closest('.roster-item[data-hover-title]');
+          if (item && (!e.relatedTarget || !item.contains(e.relatedTarget))) {
+            tooltip.classList.remove('show');
+          }
+        });
+        els.modelRoster.addEventListener('scroll', () => tooltip.classList.remove('show'));
+
+        // New Chat
+        $('newChatBtn').addEventListener('click', () => {
+          const chat = createNewChatObject();
+          state.chats.unshift(chat);
+          state.activeChatId = chat.id;
+          state.focusedModelId = null;
+          persistChats();
+          renderAll();
+        });
+
+        // Prioritize Free-of-Cost Models Only
+        $('enableFreeBtn').addEventListener('click', () => {
+          const models = getAllModels();
+          const defaultFreeIds = new Set(['gemini', 'groq', 'openrouter', 'github']);
+          models.forEach((m) => {
+            const hasKey = !!state.apiKeys[m.id] || !!m.noKeyRequired;
+            const shouldEnable = !!m.freeTier && (hasKey || defaultFreeIds.has(m.id));
+            state.modelPrefs[m.id] = { ...(state.modelPrefs[m.id] || {}), enabled: shouldEnable };
+          });
+          saveJson(STORAGE_KEYS.MODELS_STATE, state.modelPrefs);
+          renderAll();
+          toast('Prioritized free-tier AI models');
+        });
+
+        // Clear History
+        $('clearHistoryBtn').addEventListener('click', () => {
+          state.chats = [];
+          const fresh = createNewChatObject();
+          state.chats.push(fresh);
+          state.activeChatId = fresh.id;
+          persistChats();
+          renderAll();
+        });
+
+        // Reset focus / maximize
+        $('resetFocusBtn').addEventListener('click', () => {
+          state.focusedModelId = null;
+          state.maximizedModelId = null;
+          renderArenaStatus();
+          renderArenaColumns();
+        });
+
+        // Send / Stop
+        els.sendBtn.addEventListener('click', () => {
+          if (Object.keys(state.controllers).length) stopAllRequests();
+          else sendPrompt();
+        });
+
+        els.promptInput.addEventListener('input', autoResizePrompt);
+        els.promptInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            if (!Object.keys(state.controllers).length) sendPrompt();
+          }
+        });
+
+        $('boostPromptBtn').addEventListener('click', boostPromptLocal);
+
+        // Text Context Modal (Text-only!)
+        $('attachContextBtn').addEventListener('click', () => {
+          els.contextTextarea.value = state.attachedTextContext;
+          openModal('contextModalBackdrop');
+        });
+        $('clearContextBtn').addEventListener('click', () => {
+          state.attachedTextContext = '';
+          updateContextPreview();
+        });
+        $('clearContextModalBtn').addEventListener('click', () => {
+          els.contextTextarea.value = '';
+        });
+        $('saveContextBtn').addEventListener('click', () => {
+          state.attachedTextContext = els.contextTextarea.value.trim();
+          updateContextPreview();
+          closeModal('contextModalBackdrop');
+        });
+        $('textFileInput').addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          if (file.type.startsWith('image/') || file.type.startsWith('video/') || file.type.startsWith('audio/')) {
+            toast('Text-only workspace: photos and videos are disabled.');
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = () => {
+            els.contextTextarea.value = String(reader.result || '').slice(0, 60000);
+            toast(`Loaded text from ${file.name}`);
+          };
+          reader.readAsText(file);
+        });
+
+        // Single Key Modal controls (1-Click Paste & Auto-Save on Paste)
+        const finalizeSingleKeyNow = async () => {
+          const id = state.activeModalModelId;
+          if (!id) return;
+          const key = els.singleKeyInput.value.trim();
+          const manualVariant = els.singleModelIdInput.value.trim();
+          if (!key) return;
+          const chosen = await saveAndAutoSelectKey(id, key, manualVariant);
+          state.pendingPortalModelId = null;
+          closeModal('keyModalBackdrop');
+          renderAll();
+          if (els.vaultModalBackdrop.classList.contains('open')) renderVaultGrid();
+          toast(`⚡ Ready! Key saved & auto-picked: ${chosen}`);
+        };
+
+        $('pasteSingleKeyBtn').addEventListener('click', async () => {
+          const clip = await readClipboardTextSafe();
+          if (!clip) { toast('Paste manually with Ctrl+V or long-press — it will auto-save!'); return; }
+          els.singleKeyInput.value = clip;
+          await finalizeSingleKeyNow();
+        });
+
+        els.singleKeyInput.addEventListener('paste', () => {
+          setTimeout(() => {
+            if (els.singleKeyInput.value.trim().length >= 10) finalizeSingleKeyNow();
+          }, 50);
+        });
+
+        $('toggleKeyVisibilityBtn').addEventListener('click', () => {
+          const isPw = els.singleKeyInput.type === 'password';
+          els.singleKeyInput.type = isPw ? 'text' : 'password';
+          $('toggleKeyVisibilityBtn').textContent = isPw ? 'Hide' : 'Show';
+        });
+
+        $('autoDetectSingleBtn').addEventListener('click', async () => {
+          const id = state.activeModalModelId;
+          const model = getAllModels().find((m) => m.id === id);
+          const key = els.singleKeyInput.value.trim();
+          if (!model) return;
+          toast('Checking best working Model ID...');
+          const res = await autoDetectBestModel(model, key);
+          els.singleModelIdInput.value = res.chosen;
+          $('singleAutoModelBadge').textContent = `Automatic (${res.chosen})`;
+          toast(`Auto-selected: ${res.chosen}`);
+        });
+
+        $('saveSingleKeyBtn').addEventListener('click', async () => {
+          const id = state.activeModalModelId;
+          if (!id) return;
+          const key = els.singleKeyInput.value.trim();
+          const manualVariant = els.singleModelIdInput.value.trim();
+          const chosen = await saveAndAutoSelectKey(id, key, manualVariant);
+          closeModal('keyModalBackdrop');
+          renderAll();
+          if (els.vaultModalBackdrop.classList.contains('open')) renderVaultGrid();
+          toast(key ? `Key saved & auto-picked model: ${chosen}` : 'Updated model settings');
+        });
+
+        $('deleteSingleKeyBtn').addEventListener('click', () => {
+          const id = state.activeModalModelId;
+          if (!id) return;
+          delete state.apiKeys[id];
+          saveJson(STORAGE_KEYS.KEYS, state.apiKeys);
+          closeModal('keyModalBackdrop');
+          renderAll();
+          if (els.vaultModalBackdrop.classList.contains('open')) renderVaultGrid();
+          toast('API key removed');
+        });
+
+        $('clearAllKeysBtn').addEventListener('click', () => {
+          state.apiKeys = {};
+          saveJson(STORAGE_KEYS.KEYS, state.apiKeys);
+          renderVaultGrid();
+          renderAll();
+          toast('All locally stored API keys cleared');
+        });
+
+        // Custom Model Modal
+        $('openCustomModelBtn').addEventListener('click', () => openModal('customModalBackdrop'));
+        $('customPresetSelect').addEventListener('change', (e) => {
+          const presets = {
+            grok: {
+              name: 'Grok',
+              provider: 'xAI',
+              format: 'openai',
+              model: 'grok-3-mini',
+              endpoint: 'https://api.x.ai/v1/chat/completions',
+              keyUrl: 'https://console.x.ai/'
+            },
+            perplexity: {
+              name: 'Perplexity Sonar',
+              provider: 'Perplexity',
+              format: 'openai',
+              model: 'sonar',
+              endpoint: 'https://api.perplexity.ai/chat/completions',
+              keyUrl: 'https://www.perplexity.ai/settings/api'
+            },
+            together: {
+              name: 'Together AI',
+              provider: 'Together',
+              format: 'openai',
+              model: 'meta-llama/Llama-3.3-70B-Instruct-Turbo-Free',
+              endpoint: 'https://api.together.xyz/v1/chat/completions',
+              keyUrl: 'https://api.together.xyz/settings/api-keys'
+            },
+            huggingface: {
+              name: 'Hugging Face',
+              provider: 'HF Inference',
+              format: 'openai',
+              model: 'Qwen/Qwen2.5-72B-Instruct',
+              endpoint: 'https://router.huggingface.co/v1/chat/completions',
+              keyUrl: 'https://huggingface.co/settings/tokens'
+            },
+            ollama: {
+              name: 'Ollama Local',
+              provider: 'Localhost (No Key)',
+              format: 'openai',
+              model: 'llama3.2',
+              endpoint: 'http://localhost:11434/v1/chat/completions',
+              keyUrl: ''
+            }
+          };
+          const p = presets[e.target.value];
+          if (!p) return;
+          $('customNameInput').value = p.name;
+          $('customProviderInput').value = p.provider;
+          $('customFormatSelect').value = p.format;
+          $('customModelIdInput').value = p.model;
+          $('customEndpointInput').value = p.endpoint;
+          $('customKeyUrlInput').value = p.keyUrl;
+        });
+
+        $('autoDetectCustomBtn').addEventListener('click', async () => {
+          const format = $('customFormatSelect').value;
+          const endpoint = $('customEndpointInput').value.trim();
+          const apiKey = $('customApiKeyInput').value.trim();
+          if (!endpoint) { toast('Enter API Endpoint URL (or choose a template) first.'); return; }
+          toast('Scanning available Model IDs...');
+          const list = await discoverModelsFromEndpoint(format, endpoint, apiKey);
+          if (!list.length) {
+            toast('Could not list models automatically — enter a Model ID or pick a Quick Template.');
+            return;
+          }
+          const sel = $('customDetectedSelect');
+          sel.innerHTML = list.slice(0, 30).map((id) => `<option value="${escapeHtml(id)}">${escapeHtml(id)}</option>`).join('');
+          sel.style.display = 'block';
+          $('customModelIdInput').value = list[0];
+          sel.onchange = () => { $('customModelIdInput').value = sel.value; };
+          toast(`Found ${list.length} models — auto-picked ${list[0]}`);
+        });
+
+        $('saveCustomModelBtn').addEventListener('click', async () => {
+          const name = $('customNameInput').value.trim();
+          const provider = $('customProviderInput').value.trim() || 'Custom AI';
+          const format = $('customFormatSelect').value;
+          let modelId = $('customModelIdInput').value.trim();
+          const endpoint = $('customEndpointInput').value.trim();
+          const keyUrl = $('customKeyUrlInput').value.trim();
+          const apiKey = $('customApiKeyInput').value.trim();
+
+          if (!name || !endpoint) {
+            toast('Please enter Display Name and Endpoint URL.');
+            return;
+          }
+
+          let discovered = [];
+          if (!modelId) {
+            toast('Auto-detecting Model ID...');
+            discovered = await discoverModelsFromEndpoint(format, endpoint, apiKey);
+            modelId = discovered[0] || '';
+          }
+          if (!modelId) {
+            toast('Could not auto-detect Model ID — please enter one or select a Quick Template.');
+            return;
+          }
+
+          const id = 'custom_' + Date.now();
+          const isLocal = endpoint.includes('localhost') || endpoint.includes('127.0.0.1');
+          state.customModels.push({
+            id,
+            shortName: name.split(/\s+/)[0],
+            name,
+            provider,
+            badge: 'CUSTOM',
+            freeTier: isLocal,
+            noKeyRequired: isLocal,
+            custom: true,
+            format,
+            endpoint,
+            keyUrl,
+            keyPortalName: `${provider} Key Portal`,
+            defaultModel: modelId,
+            variants: discovered.length ? discovered.slice(0, 12) : [modelId],
+            enabled: true,
+            color: '#00f0ff',
+            icon: 'custom'
+          });
+          saveJson(STORAGE_KEYS.CUSTOM_MODELS, state.customModels);
+
+          if (apiKey) {
+            state.apiKeys[id] = apiKey;
+            saveJson(STORAGE_KEYS.KEYS, state.apiKeys);
+          }
+
+          closeModal('customModalBackdrop');
+          renderAll();
+          toast(`Added ${name} (Model: ${modelId})`);
+        });
+
+        // Close modals
+        document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+          btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+        });
+        document.querySelectorAll('.modal-backdrop').forEach((bd) => {
+          bd.addEventListener('click', (e) => {
+            if (e.target === bd) bd.classList.remove('open');
+          });
+        });
+
+        // Delegated clicks across app
+        document.addEventListener('click', (e) => {
+          const addKeyBtn = e.target.closest('[data-add-key]');
+          if (addKeyBtn) {
+            openAddKeyFlow(addKeyBtn.dataset.addKey, true);
+            return;
+          }
+
+          const vaultAddBtn = e.target.closest('[data-vault-add]');
+          if (vaultAddBtn) {
+            openAddKeyFlow(vaultAddBtn.dataset.vaultAdd, true);
+            return;
+          }
+
+          const openPortalOnly = e.target.closest('[data-open-portal-only]');
+          if (openPortalOnly) {
+            const m = getAllModels().find((x) => x.id === openPortalOnly.dataset.openPortalOnly);
+            if (m && m.keyUrl) {
+              state.pendingPortalModelId = m.id;
+              window.open(m.keyUrl, '_blank', 'noopener,noreferrer');
+              toast(`Opened ${m.keyPortalName || m.provider} — copy key & return to 1-Click Paste!`);
+            }
+            return;
+          }
+
+          const vaultPasteBtn = e.target.closest('[data-vault-paste]');
+          if (vaultPasteBtn) {
+            const mid = vaultPasteBtn.dataset.vaultPaste;
+            readClipboardTextSafe().then(async (clip) => {
+              if (!clip) { toast('Paste manually with Ctrl+V inside the box.'); return; }
+              const inp = els.vaultGrid.querySelector(`[data-vault-input="${mid}"]`);
+              if (inp) inp.value = clip;
+              const chosen = await saveAndAutoSelectKey(mid, clip, '');
+              renderVaultGrid();
+              renderAll();
+              toast(`Saved key & auto-selected ${chosen}`);
+            });
+            return;
+          }
+
+          const saveOneVault = e.target.closest('[data-save-one-vault]');
+          if (saveOneVault) {
+            const mid = saveOneVault.dataset.saveOneVault;
+            const inp = els.vaultGrid.querySelector(`[data-vault-input="${mid}"]`);
+            const val = inp ? inp.value.trim() : '';
+            saveAndAutoSelectKey(mid, val, '').then((chosen) => {
+              renderVaultGrid();
+              renderAll();
+              toast(val ? `Saved key & auto-selected ${chosen}` : 'Key cleared');
+            });
+            return;
+          }
+
+          const delContrib = e.target.closest('[data-del-contrib]');
+          if (delContrib) {
+            const cIdx = Number(delContrib.dataset.delContrib);
+            state.contributors.splice(cIdx, 1);
+            saveJson(STORAGE_KEYS.CONTRIBUTORS, state.contributors);
+            renderContributors();
+            return;
+          }
+
+          const remCustom = e.target.closest('[data-remove-custom]');
+          if (remCustom) {
+            const cid = remCustom.dataset.removeCustom;
+            state.customModels = state.customModels.filter((m) => m.id !== cid);
+            delete state.apiKeys[cid];
+            saveJson(STORAGE_KEYS.CUSTOM_MODELS, state.customModels);
+            saveJson(STORAGE_KEYS.KEYS, state.apiKeys);
+            renderVaultGrid();
+            renderAll();
+            toast('Custom model deleted');
+            return;
+          }
+
+          const focusBtn = e.target.closest('[data-focus-model]');
+          if (focusBtn) {
+            const id = focusBtn.dataset.focusModel;
+            state.focusedModelId = state.focusedModelId === id ? null : id;
+            renderArenaStatus();
+            renderArenaColumns();
+            return;
+          }
+
+          const maxBtn = e.target.closest('[data-max-model]');
+          if (maxBtn) {
+            const id = maxBtn.dataset.maxModel;
+            state.maximizedModelId = state.maximizedModelId === id ? null : id;
+            renderArenaStatus();
+            renderArenaColumns();
+            return;
+          }
+
+          const delChatBtn = e.target.closest('[data-del-chat]');
+          if (delChatBtn) {
+            e.stopPropagation();
+            const cid = delChatBtn.dataset.delChat;
+            state.chats = state.chats.filter((c) => c.id !== cid);
+            if (state.activeChatId === cid) {
+              state.activeChatId = state.chats[0]?.id || null;
+            }
+            persistChats();
+            renderAll();
+            return;
+          }
+
+          const openChatEl = e.target.closest('[data-open-chat]');
+          if (openChatEl) {
+            state.activeChatId = openChatEl.dataset.openChat;
+            state.focusedModelId = null;
+            persistChats();
+            renderAll();
+            if (window.innerWidth <= 880) setSidebarOpen(false);
+            return;
+          }
+
+          const jumpColBtn = e.target.closest('[data-jump-col]');
+          if (jumpColBtn) {
+            const targetId = jumpColBtn.dataset.jumpCol;
+            const colEl = els.arenaColumns.querySelector(`[data-col="${targetId}"]`);
+            if (colEl) {
+              colEl.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+              document.querySelectorAll('.mobile-model-tab').forEach((t) => {
+                t.classList.toggle('active', t.dataset.jumpCol === targetId);
+              });
+            }
+            return;
+          }
+
+          const speakMsgBtn = e.target.closest('[data-speak-msg]');
+          if (speakMsgBtn) {
+            const key = speakMsgBtn.dataset.speakMsg;
+            const [mid, idx] = key.split(':');
+            const msg = getActiveChat().turnsByModel[mid]?.[Number(idx)];
+            if (msg && msg.content) speakText(msg.content, key);
+            return;
+          }
+
+          const copyCodeBtn = e.target.closest('[data-copy-code]');
+          if (copyCodeBtn) {
+            const codeEl = $(copyCodeBtn.dataset.copyCode);
+            if (codeEl) {
+              navigator.clipboard.writeText(codeEl.textContent);
+              toast('Code copied');
+            }
+            return;
+          }
+
+          const copyMsgBtn = e.target.closest('[data-copy-msg]');
+          if (copyMsgBtn) {
+            const [mid, idx] = copyMsgBtn.dataset.copyMsg.split(':');
+            const msg = getActiveChat().turnsByModel[mid]?.[Number(idx)];
+            if (msg) {
+              navigator.clipboard.writeText(msg.content);
+              toast('Response copied');
+            }
+            return;
+          }
+
+          const likeBtn = e.target.closest('[data-like-msg]');
+          if (likeBtn) {
+            const [mid, idx] = likeBtn.dataset.likeMsg.split(':');
+            const msg = getActiveChat().turnsByModel[mid]?.[Number(idx)];
+            if (msg) {
+              msg.liked = !msg.liked;
+              persistChats();
+              renderArenaColumns();
+            }
+            return;
+          }
+
+          const regenBtn = e.target.closest('[data-regen-msg]');
+          if (regenBtn) {
+            const [mid, idxStr] = regenBtn.dataset.regenMsg.split(':');
+            const idx = Number(idxStr);
+            const chat = getActiveChat();
+            const model = getAllModels().find((m) => m.id === mid);
+            if (model && chat.turnsByModel[mid]?.[idx]) {
+              chat.turnsByModel[mid][idx] = {
+                id: 'a_' + Date.now(),
+                role: 'assistant',
+                content: '',
+                streaming: true,
+                ts: Date.now()
+              };
+              const ctrl = new AbortController();
+              state.controllers[mid] = ctrl;
+              renderArenaColumns();
+              queryModel(model, chat, idx, ctrl.signal);
+            }
+          }
+        });
+
+        // Delegated changes (model toggle & variant select)
+        document.addEventListener('change', (e) => {
+          const toggle = e.target.closest('[data-toggle-model]');
+          if (toggle) {
+            const id = toggle.dataset.toggleModel;
+            state.modelPrefs[id] = { ...(state.modelPrefs[id] || {}), enabled: toggle.checked };
+            if (!toggle.checked && state.focusedModelId === id) state.focusedModelId = null;
+            if (!toggle.checked && state.maximizedModelId === id) state.maximizedModelId = null;
+            saveJson(STORAGE_KEYS.MODELS_STATE, state.modelPrefs);
+            renderAll();
+            return;
+          }
+
+          const variantSel = e.target.closest('[data-variant]');
+          if (variantSel) {
+            const id = variantSel.dataset.variant;
+            state.modelPrefs[id] = { ...(state.modelPrefs[id] || {}), selectedVariant: variantSel.value };
+            saveJson(STORAGE_KEYS.MODELS_STATE, state.modelPrefs);
+            renderRoster();
+          }
+        });
+
+        window.addEventListener('focus', () => {
+          const btn = $('oneClickPasteBtn');
+          if (!btn) return;
+          if (state.pendingPortalModelId) {
+            const m = getAllModels().find((x) => x.id === state.pendingPortalModelId);
+            btn.textContent = m ? `⚡ 1-Click Paste ${m.shortName || m.name} Key` : '⚡ 1-Click Paste Key';
+          } else {
+            btn.textContent = '⚡ 1-Click Paste Key';
+          }
+        });
+      }
+
+      function applyAuthSession() {
+        const sessionUser = localStorage.getItem(STORAGE_KEYS.SESSION_USER) || '';
+        const loginScreen = $('loginScreen');
+        const userLabel = $('activeUserLabel');
+        if (sessionUser) {
+          if (loginScreen) loginScreen.classList.add('hidden');
+          if (userLabel) userLabel.textContent = sessionUser;
+        } else {
+          if (loginScreen) loginScreen.classList.remove('hidden');
+        }
+      }
+
+      // Sync mobile model tabs when swiping horizontally
+      els.arenaColumns.addEventListener('scroll', () => {
+        if (window.innerWidth > 880) return;
+        const cols = Array.from(els.arenaColumns.querySelectorAll('[data-col]'));
+        if (!cols.length) return;
+        const leftEdge = els.arenaColumns.scrollLeft + 40;
+        let activeId = cols[0].dataset.col;
+        for (const col of cols) {
+          if (col.offsetLeft <= leftEdge) activeId = col.dataset.col;
+        }
+        document.querySelectorAll('.mobile-model-tab').forEach((t) => {
+          t.classList.toggle('active', t.dataset.jumpCol === activeId);
+        });
+      }, { passive: true });
+
+      // Login & Logout handlers
+      $('loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = $('loginNameInput').value.trim() || 'Guest User';
+        localStorage.setItem(STORAGE_KEYS.SESSION_USER, name);
+        $('loginPassInput').value = '';
+        applyAuthSession();
+        toast(`Welcome to Nexora AI, ${name}!`);
+      });
+
+      $('quickLeaderLoginBtn').addEventListener('click', () => {
+        localStorage.setItem(STORAGE_KEYS.SESSION_USER, 'Sangratna Borde');
+        applyAuthSession();
+        toast('Welcome back, Sangratna Borde (Group Leader)!');
+      });
+
+      $('logoutBtn').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEYS.SESSION_USER);
+        applyAuthSession();
+        toast('Signed out');
+      });
+
+      // Boot
+      if (window.innerWidth <= 880) setSidebarOpen(false);
+      applyTheme(state.theme);
+      applyLayout(state.layout);
+      bindEvents();
+      getActiveChat();
+      applyLanguage(state.lang);
+      renderAll();
+      applyAuthSession();
+    })();
+  </script>
+</body>
+</html>
